@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 // ─── Section Components ────────────────────────────────────────────
 import Navbar               from "@/app/components/home/Navbar";
@@ -17,12 +17,9 @@ import CtaBanner            from "@/app/components/home/CtaBanner";
 import Footer               from "@/app/components/home/Footer";
 
 // ─── Data (lengths needed for timers) ─────────────────────────────
-import { IMAGES, AUDIENCES, STEPS } from "@/app/lib/data";
+import { AUDIENCES, STEPS } from "@/app/lib/data";
 
 export default function Home() {
-  // ── Hero slider ──────────────────────────────────────────────────
-  const [currentImage, setCurrentImage]   = useState(0);
-
   // ── Navigation ───────────────────────────────────────────────────
   const [isScrolled,  setIsScrolled]      = useState(false);
   const [isMenuOpen,  setIsMenuOpen]      = useState(false);
@@ -44,12 +41,6 @@ export default function Home() {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Hero image auto-rotate
-  useEffect(() => {
-    const timer = setInterval(() => setCurrentImage((p) => (p + 1) % IMAGES.length), 5000);
-    return () => clearInterval(timer);
   }, []);
 
   // Audience auto-slider
@@ -93,10 +84,7 @@ export default function Home() {
         setIsMenuOpen={setIsMenuOpen}
       />
 
-      <HeroSection
-        currentImage={currentImage}
-        setCurrentImage={setCurrentImage}
-      />
+      <HeroSection />
 
       <StatsTicker />
 

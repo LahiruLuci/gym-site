@@ -218,3 +218,19 @@
 .animate-marquee {
   animation: marquee 30s linear infinite;
 }
+
+/* Premium Split hero */
+@keyframes hero-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-fade-up {
+  animation: hero-fade-up 0.65s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade-up { animation: none; }
+}
