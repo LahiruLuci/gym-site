@@ -28,6 +28,13 @@ type Goal = {
   sub: string;
   program: string;
   image: string;
+  /**
+   * High-resolution source for the mobile full-bleed background. The desktop
+   * card images are only 1024px wide; stretched over a full phone screen
+   * (1170x2532 device px, portrait crop) they upscale ~3.7x and look blurry.
+   * These in-repo originals are 4200px+, so the portrait crop stays sharp.
+   */
+  mobileImage: string;
   /** object-position for the mobile full-bleed crop, keeping the subject in frame */
   mobileFocus: string;
   alt: string;
@@ -43,7 +50,8 @@ const GOALS: Goal[] = [
     sub: "Burn fat with high-intensity plans, nutrition guidance and expert coaches who check your progress — starting with a free intro session.",
     program: "Fat Loss Program",
     image: "/assets/train-hard.webp",
-    mobileFocus: "72% 30%",
+    mobileImage: "/assets/home-page-hero-slider-1.webp", // 4288x2848 leg press
+    mobileFocus: "42% 35%",
     alt: "Member training hard during a fat loss workout at Fitness Gym",
     icon: "flame",
   },
@@ -55,7 +63,8 @@ const GOALS: Goal[] = [
     sub: "Structured workouts and progressive overload with expert guidance, so every session moves your size and strength forward.",
     program: "Strength Training",
     image: "/assets/muscles-builder.webp",
-    mobileFocus: "38% 35%",
+    mobileImage: "/assets/home-page-hero-slider-3.webp", // 5472x3648 deadlift
+    mobileFocus: "53% 40%",
     alt: "Athlete building muscle with strength training at Fitness Gym",
     icon: "dumbbell",
   },
@@ -67,7 +76,8 @@ const GOALS: Goal[] = [
     sub: "High-motivation group training and daily workouts for every level — train hard, have fun, make friends.",
     program: "Group Training",
     image: "/assets/group-energy.webp",
-    mobileFocus: "50% 35%",
+    mobileImage: "/assets/home-page-hero-slider-2.webp", // 5194x4000 machine training
+    mobileFocus: "42% 35%",
     alt: "Members training together in a group class at Fitness Gym",
     icon: "activity",
   },
@@ -171,26 +181,31 @@ export default function HeroSection() {
             className="absolute inset-0"
             style={{
               opacity: i === active ? 1 : 0,
-              transform: reducedMotion ? "none" : i === active ? "scale(1.08)" : "scale(1)",
+              transform: reducedMotion ? "none" : i === active ? "scale(1.03)" : "scale(1)",
               transition: reducedMotion
                 ? "opacity 300ms ease"
                 : "opacity 900ms ease, transform 4400ms linear",
             }}
           >
             <Image
-              src={g.image}
+              src={g.mobileImage}
               alt=""
               fill
-              sizes="100vw"
-              className="object-cover"
+              // Portrait crop of a landscape photo shows only ~31% of its
+              // width, so request a much wider candidate than 100vw or the
+              // browser downloads a small file and upscales the crop.
+              sizes="230vw"
+              quality={85}
+              className="object-cover [filter:contrast(1.06)_saturate(1.08)]"
               style={{ objectPosition: g.mobileFocus }}
               priority={i === 0}
+              fetchPriority={i === 0 ? "high" : "low"}
             />
           </div>
         ))}
         {/* Scrim: photo stays clearly visible up top, copy stays readable
             at the bottom where it is anchored */}
-        <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/25 to-black/85" />
+        <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/30 via-45% to-black/90" />
         <div className="absolute inset-0 bg-linear-to-r from-black/45 via-transparent to-transparent" />
       </div>
 
@@ -335,6 +350,7 @@ export default function HeroSection() {
                   alt={i === active ? g.alt : ""}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={85}
                   className="object-cover"
                   priority={i === 0}
                 />
