@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import LegalPage from "@/app/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Fitness Gym",
-  description: "How Fitness Gym collects, uses, and protects your personal information.",
+  title: "Privacy Policy",
+  description: "How Fitness Gym Colombo collects, uses, and protects your personal information.",
 };
 
 export default function PrivacyPage() {

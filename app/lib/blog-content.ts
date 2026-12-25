@@ -90,7 +90,7 @@ export const BLOG_CONTENT: Record<string, BlogSection[]> = {
     {
       heading: "Get a plan built around your food",
       paragraphs: [
-        "Our coaches build nutrition guidance around the foods you already eat, so the plan survives real life. Book a free intro session and bring a typical day of eating — we will show you how to adjust it for your goal.",
+        "Our Colombo coaches build nutrition guidance around the Sri Lankan foods you already eat, so the plan survives real life. Book a free intro session and bring a typical day of eating — we will show you how to adjust it for your goal.",
       ],
     },
   ],
@@ -144,7 +144,7 @@ export const BLOG_CONTENT: Record<string, BlogSection[]> = {
     {
       heading: "Use your environment",
       paragraphs: [
-        "Train where effort is normal. A gym floor full of people working hard, coaches who know your name, and a program with clear next steps all pull you forward on days willpower runs low. That is exactly the environment we build at Fitness Gym.",
+        "Train where effort is normal. A gym floor full of people working hard, coaches who know your name, and a program with clear next steps all pull you forward on days willpower runs low. That is exactly the environment we build at Fitness Gym in Colombo.",
         "Start with one free intro session. Small commitment, real momentum.",
       ],
     },

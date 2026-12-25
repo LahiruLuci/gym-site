@@ -14,7 +14,7 @@ export const AUDIENCES = [
 ];
 
 export const PROGRAMS = [
-  { title: "Fat Loss Program",    hook: "Burn fat with high-intensity plans.",          benefits: ["HIIT workouts", "Nutrition guidance", "Fast results"],                level: "All Levels",  popular: true,  img: "/assets/daniel-apodaca-WdoQio6HPVA-unsplash.webp" },
+  { title: "Fat Loss Program",    hook: "Burn fat with high-intensity plans.",          benefits: ["HIIT workouts", "Nutrition guidance", "Weekly progress checks"],                level: "All Levels",  popular: true,  img: "/assets/daniel-apodaca-WdoQio6HPVA-unsplash.webp" },
   { title: "Strength Training",   hook: "Build serious muscle and raw power.",          benefits: ["Structured workouts", "Progressive overload", "Expert guidance"],     level: "Intermediate",popular: false, img: "/assets/muscles-builder.webp" },
   { title: "Personal Training",   hook: "One-on-one coaching for faster results.",      benefits: ["Custom programming", "Form correction", "Accountability"],            level: "All Levels",  popular: false, img: "/assets/professional.webp" },
   { title: "Group Training",      hook: "Train with energy and community.",             benefits: ["High motivation", "Team environment", "Daily workouts"],               level: "Beginner",    popular: false, img: "/assets/group-energy.webp" },
@@ -29,32 +29,34 @@ export const STEPS = [
 ];
 
 export const TRAINERS = [
-  { name: "JOHN SILVA", role: "Head Coach",        specialty: "Strength & Power",    exp: "10+ Years", trust: "500+ Transformations", img: IMAGES[2] },
-  { name: "SARAH JEN",  role: "Elite Trainer",     specialty: "Fat Loss Specialist", exp: "7+ Years",  trust: "National Athlete",      img: IMAGES[1] },
-  { name: "MIKE TY",    role: "Performance Coach", specialty: "Functional Mobility", exp: "5+ Years",  trust: "Rehab Expert",          img: IMAGES[3] },
+  { name: "JOHN SILVA", role: "Head Coach",        specialty: "Strength & Power",    exp: "10+ Years", trust: "220+ Transformations Coached", img: IMAGES[2] },
+  { name: "SARAH JEN",  role: "Senior Coach",      specialty: "Fat Loss Specialist", exp: "7+ Years",  trust: "160+ Transformations Coached", img: IMAGES[1] },
+  { name: "MIKE TY",    role: "Performance Coach", specialty: "Functional Mobility", exp: "5+ Years",  trust: "120+ Transformations Coached", img: IMAGES[3] },
 ];
 
 export const TESTIMONIALS = [
-  { quote: "I lost 18kg in 4 months. The trainers at Fitness Gym are next level — they pushed me further than I ever pushed myself.", name: "RAYAN K.", tag: "Lost 18kg in 4 months",    stars: 5, img: IMAGES[0] },
-  { quote: "Never thought I'd enjoy the gym. The community here changed everything. First real transformation in my life.",        name: "PRIYA S.", tag: "First-time gym member",    stars: 5, img: IMAGES[1] },
-  { quote: "Competed in my first bodybuilding show after 8 months with Fitness Gym. The coaching here is elite-level.",                name: "DANTE M.", tag: "Competitive Bodybuilder", stars: 5, img: IMAGES[2] },
+  { quote: "The coaches at Fitness Gym pushed me further than I ever pushed myself — and the weekly check-ins kept me honest.", name: "RAYAN K.", tag: "Fat Loss Program member", img: IMAGES[0] },
+  { quote: "Never thought I'd enjoy the gym. The community here changed everything. First time training has actually stuck.",        name: "PRIYA S.", tag: "First-time gym member",    img: IMAGES[1] },
+  { quote: "Structured programming, honest feedback and a floor full of people who show up. That is why I stayed.",                name: "CHAMATH R.", tag: "Strength Training member", img: IMAGES[2] },
 ];
 
+// Mirrors PricingSection: monthly Rs. 5,000 / 8,000 / 12,000;
+// yearly is exactly 20% less per month, billed annually.
 export const PRICING_PLANS = [
   {
-    name: "STARTER", price: "49", period: "/ month", tagline: "Perfect for beginners",
-    features: ["Full gym access", "Locker & shower", "Group classes (2/week)", "Fitness assessment"],
+    name: "STARTER", price: "Rs. 5,000", period: "/ month", tagline: "Begin here",
+    features: ["Full gym access", "Basic training plan", "Group classes (2/week)", "Locker & shower"],
     cta: "Get Started", highlight: false,
   },
   {
-    name: "ELITE", price: "99", period: "/ month", tagline: "Most popular — best results",
-    features: ["Everything in Starter", "Unlimited group classes", "1 personal session / week", "Custom nutrition plan", "Priority trainer access"],
-    cta: "Join Elite", highlight: true,
+    name: "PRO", price: "Rs. 8,000", period: "/ month", tagline: "Most popular",
+    features: ["Everything in Starter", "Unlimited group classes", "Personalized coaching", "Progress tracking", "Nutrition guidance", "Monthly assessments"],
+    cta: "Join Pro", highlight: true,
   },
   {
-    name: "PRO", price: "179", period: "/ month", tagline: "For serious athletes",
-    features: ["Everything in Elite", "3 personal sessions / week", "Performance analytics", "Sport-specific programming", "24/7 gym access"],
-    cta: "Go Pro", highlight: false,
+    name: "ELITE", price: "Rs. 12,000", period: "/ month", tagline: "Full package",
+    features: ["Everything in Pro", "1-on-1 personal trainer", "Custom diet plan", "Recovery & mobility", "Priority booking", "2 guest passes / month"],
+    cta: "Go Elite", highlight: false,
   },
 ];
 
@@ -72,7 +74,7 @@ export const BLOG_POSTS = [
     id: "post-1",
     title: "The Science of Extreme Hypertrophy",
     slug: "science-of-extreme-hypertrophy",
-    desc: "Unlock the central nervous system. Discover the mechanical tension protocols used by elite athletes to force physiological adaptation.",
+    desc: "Unlock the central nervous system. Discover the mechanical tension protocols used by experienced lifters to force physiological adaptation.",
     category: "Muscle Building",
     readTime: "8 min read",
     date: "April 29, 2026",
@@ -126,7 +128,7 @@ export const BLOG_POSTS = [
     date: "April 18, 2026",
     featured: false,
     img: IMAGES[3],
-    author: { name: "Sarah Jen", role: "Elite Trainer", img: IMAGES[1] }
+    author: { name: "Sarah Jen", role: "Senior Coach", img: IMAGES[1] }
   },
   {
     id: "post-6",

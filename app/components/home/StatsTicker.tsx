@@ -1,10 +1,10 @@
 const STATS = [
-  { num: "2,400+", label: "Active Members" },
-  { num: "98%",    label: "Satisfaction Rate" },
-  { num: "150+",   label: "Transformations / Year" },
-  { num: "12+",    label: "Expert Trainers" },
-  { num: "8",      label: "Years of Excellence" },
-  { num: "24/7",   label: "Gym Access (Pro)" },
+  { num: "1,200+", label: "Members Coached" },
+  { num: "500+",   label: "Transformations" },
+  { num: "3",      label: "Certified Coaches" },
+  { num: "8",      label: "Years in Colombo" },
+  { num: "2018",   label: "Established" },
+  { num: "5 AM",   label: "Open Mon – Sat" },
 ];
 
 export default function StatsTicker() {

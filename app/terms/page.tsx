@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import LegalPage from "@/app/components/legal/LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Fitness Gym",
+  title: "Terms of Service",
   description: "The terms that apply when you use the Fitness Gym website and services.",
 };
 
@@ -35,13 +35,14 @@ export default function TermsPage() {
         {
           heading: "Memberships And Payments",
           paragraphs: [
-            "Membership plan features, billing periods, cancellation, and freeze options are confirmed at sign-up. Fees are payable as agreed at the time of joining. If a payment fails, we may pause access until the balance is settled.",
+            "Membership prices are shown in Sri Lankan rupees (Rs.): Starter Rs. 5,000, Pro Rs. 8,000 and Elite Rs. 12,000 per month. Yearly plans are exactly 20% less per month (Rs. 4,000 / Rs. 6,400 / Rs. 9,600), billed annually. There is no joining fee on annual plans.",
+            "Pro and Elite members may freeze their membership for up to 1 month per year. Monthly plans have no lock-in and can be cancelled anytime before the next billing date. Opening hours are Mon – Sat 5 AM – 10 PM and Sun 6 AM – 8 PM. If a payment fails, we may pause access until the balance is settled.",
           ],
         },
         {
           heading: "Results",
           paragraphs: [
-            "Training outcomes vary from person to person depending on consistency, nutrition, recovery, and individual factors. Testimonials and transformation stories on this website describe individual experiences and are not a guarantee of specific results.",
+            "Training outcomes vary from person to person depending on consistency, nutrition, recovery, and individual factors. Member quotes on this website describe individual experiences and are not a guarantee of specific results.",
           ],
         },
         {

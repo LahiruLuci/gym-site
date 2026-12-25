@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -29,18 +28,17 @@ export default function Navbar({ isScrolled, isMenuOpen, setIsMenuOpen }: Navbar
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="flex items-center gap-4">
-          <div className="relative w-16 h-16 md:w-20 md:h-20 flex items-center justify-center p-1">
-            <Image
-              src="/assets/dezone-logo.png"
-              alt="Fitness Logo"
-              width={80}
-              height={80}
-              className="object-contain drop-shadow-2xl"
-              priority
-            />
-          </div>
-        </div>
+        <Link href="/" className="flex items-center gap-3" aria-label="Fitness Gym Colombo — home">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-primary font-heading text-xl tracking-widest text-white shadow-[0_0_20px_rgba(255,45,45,0.45)]">
+            FG
+          </span>
+          <span className="hidden font-heading text-2xl uppercase leading-none tracking-widest text-white sm:block">
+            Fitness <span className="text-primary">Gym</span>
+            <span className="mt-1 block font-accent text-[9px] font-bold uppercase tracking-[0.35em] text-white/60">
+              Colombo 03
+            </span>
+          </span>
+        </Link>
 
         <div className="flex items-center gap-4 md:gap-10">
           <div className="hidden lg:flex items-center gap-8 font-body text-[13px] font-bold uppercase tracking-widest text-white">
@@ -111,7 +109,7 @@ export default function Navbar({ isScrolled, isMenuOpen, setIsMenuOpen }: Navbar
           </div>
           <div className="mt-auto pt-10 border-t border-white/10">
             <p className="font-body text-muted text-sm uppercase tracking-widest mb-4">Location</p>
-            <p className="font-body text-white text-lg">Tustin/Irvine Marketplace, CA</p>
+            <p className="font-body text-white text-lg">123 Fitness Ave, Colombo 03, Sri Lanka</p>
           </div>
         </div>
       </div>

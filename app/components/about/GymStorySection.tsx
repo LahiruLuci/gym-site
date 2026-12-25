@@ -57,7 +57,7 @@ export default function GymStorySection() {
                 </div>
                 <div>
                   <p className="font-body text-white text-[11px] font-bold uppercase tracking-widest">Founder & Head Coach</p>
-                  <p className="font-accent text-primary text-[9px] uppercase tracking-[0.2em] mt-1">Fitness Elite</p>
+                  <p className="font-accent text-primary text-[9px] uppercase tracking-[0.2em] mt-1">Fitness Gym, Colombo</p>
                 </div>
               </div>
             </div>
@@ -75,7 +75,7 @@ export default function GymStorySection() {
                <p className="font-accent text-primary text-[10px] uppercase tracking-[0.3em] mb-4">Phase 01 // Origin</p>
                <h3 className="font-heading text-4xl md:text-5xl text-white uppercase tracking-wider mb-6 group-hover/block:text-primary transition-colors duration-500">A Humble Beginning</h3>
                <p className="font-body text-white/50 text-lg leading-relaxed mb-6">
-                 It started in a barebones garage with rusted plates and an obsession with real progress. There were no mirrors, no air conditioning—just a few dedicated individuals pushing themselves to the absolute limit out of pure passion.
+                 It started in 2018 in a barebones garage in Colombo with rusted plates and an obsession with real progress. There were no mirrors, no air conditioning—just a few dedicated individuals pushing themselves to the absolute limit out of pure passion.
                </p>
             </div>
 
@@ -105,12 +105,12 @@ export default function GymStorySection() {
                {/* Timeline Highlights */}
                <div className="grid grid-cols-2 gap-4 mt-8">
                  <div className="bg-white/5 p-6 border border-white/10 hover:border-primary/50 transition-colors duration-300">
-                   <p className="text-primary text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">2022</p>
-                   <p className="text-white font-heading text-2xl tracking-wider">The Garage</p>
+                   <p className="text-primary text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">2018</p>
+                   <p className="text-white font-heading text-2xl tracking-wider">The Beginning</p>
                  </div>
                  <div className="bg-white/5 p-6 border border-white/10 hover:border-primary/50 transition-colors duration-300">
-                   <p className="text-primary text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">2026</p>
-                   <p className="text-white font-heading text-2xl tracking-wider">300+ Members</p>
+                   <p className="text-primary text-[10px] uppercase tracking-[0.2em] mb-2 font-bold">Today</p>
+                   <p className="text-white font-heading text-2xl tracking-wider">1,200+ Members Coached</p>
                  </div>
                </div>
             </div>

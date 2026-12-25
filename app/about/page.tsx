@@ -45,7 +45,7 @@ export default function AboutPage() {
           {/* Vertical Rotated Text (Left Edge) */}
           <div className="absolute left-4 lg:left-12 top-1/2 -translate-y-1/2 -rotate-90 origin-center hidden xl:block pointer-events-none z-0">
             <span className="font-heading text-white/5 text-[150px] tracking-tighter uppercase whitespace-nowrap">
-              EST. 2026
+              EST. 2018
             </span>
           </div>
 
@@ -70,18 +70,18 @@ export default function AboutPage() {
 
                 {/* Body */}
                 <p className="font-body text-white/60 text-lg leading-relaxed mb-10 max-w-md border-l-2 border-white/20 pl-6">
-                  We looked at the standard fitness industry and saw complacency. Crowded floors, uninspired coaching, and average results. Fitness Gym was forged to be the absolute opposite.
+                  We looked at the standard fitness industry and saw complacency. Crowded floors, uninspired coaching, and average results. Fitness Gym in Colombo was forged to be the absolute opposite.
                 </p>
 
                 {/* Stats Row */}
                 <div className="grid grid-cols-2 gap-8 pt-8 border-t border-white/10 w-full max-w-md">
                   <div>
-                    <p className="font-heading text-4xl md:text-5xl text-white mb-1">50k<span className="text-primary">+</span></p>
-                    <p className="font-accent text-white/40 text-[9px] uppercase tracking-[0.2em]">Hours Coached</p>
+                    <p className="font-heading text-4xl md:text-5xl text-white mb-1">1,200<span className="text-primary">+</span></p>
+                    <p className="font-accent text-white/40 text-[9px] uppercase tracking-[0.2em]">Members Coached</p>
                   </div>
                   <div>
-                    <p className="font-heading text-4xl md:text-5xl text-white mb-1">100<span className="text-primary">%</span></p>
-                    <p className="font-accent text-white/40 text-[9px] uppercase tracking-[0.2em]">Result Focus</p>
+                    <p className="font-heading text-4xl md:text-5xl text-white mb-1">500<span className="text-primary">+</span></p>
+                    <p className="font-accent text-white/40 text-[9px] uppercase tracking-[0.2em]">Transformations</p>
                   </div>
                 </div>
               </div>

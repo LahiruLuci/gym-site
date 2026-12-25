@@ -18,7 +18,7 @@ export default function BlogNewsletter() {
               Get Fitness Tips <br className="hidden md:block" /> Directly To Your <span className="text-primary">Inbox.</span>
             </h2>
             <p className="font-body text-white/50 text-base md:text-lg uppercase tracking-widest leading-relaxed">
-              Join our elite newsletter for training protocols, nutritional science, and mental toughness guides.
+              Join our weekly newsletter for training protocols, nutritional science, and mental toughness guides.
             </p>
           </div>
 
@@ -46,7 +46,7 @@ export default function BlogNewsletter() {
                   ))}
                </div>
                <p className="font-accent text-white/30 text-[9px] uppercase tracking-widest">
-                 Join 2,500+ athletes receiving weekly intel.
+                 Weekly training intel for members across Colombo.
                </p>
             </div>
           </div>

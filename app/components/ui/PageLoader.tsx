@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import Image from "next/image";
 
 export default function PageLoader() {
   const pathname = usePathname();
@@ -10,17 +9,22 @@ export default function PageLoader() {
   const [isNavigating, setIsNavigating] = useState(true);
   const [showOverlay, setShowOverlay] = useState(true);
 
-  useEffect(() => {
+  const routeKey = `${pathname}?${searchParams.toString()}`;
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+  if (routeKey !== prevRouteKey) {
+    setPrevRouteKey(routeKey);
     setIsNavigating(true);
     setShowOverlay(true);
+  }
 
+  useEffect(() => {
     const timer = setTimeout(() => {
       setIsNavigating(false);
       setTimeout(() => setShowOverlay(false), 1000); // Wait for portal exit animation
     }, 800);
 
     return () => clearTimeout(timer);
-  }, [pathname, searchParams]);
+  }, [routeKey]);
 
   if (!showOverlay) return null;
 
@@ -60,14 +64,13 @@ export default function PageLoader() {
           <div className="absolute w-[150px] h-[150px] bg-primary/30 blur-[50px] rounded-full animate-pulse" />
 
           {/* Fitness Logo */}
-          <div className="relative w-[180px] h-[60px] md:w-[220px] md:h-[70px] z-10">
-            <Image 
-              src="/assets/dezone-logo.png" 
-              alt="Fitness Loading" 
-              fill 
-              className="object-contain drop-shadow-[0_0_20px_rgba(255,45,45,0.8)]" 
-              priority
-            />
+          <div className="relative z-10 text-center">
+            <p className="font-heading text-5xl uppercase tracking-widest text-white drop-shadow-[0_0_20px_rgba(255,45,45,0.8)]">
+              Fitness <span className="text-primary">Gym</span>
+            </p>
+            <p className="mt-2 font-accent text-[10px] font-bold uppercase tracking-[0.4em] text-white/60">
+              Colombo, Sri Lanka
+            </p>
           </div>
 
           {/* Loading HUD Elements */}

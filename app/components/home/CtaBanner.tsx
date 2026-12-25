@@ -31,7 +31,7 @@ export default function CtaBanner() {
           </div>
           <div className="px-3 py-1.5 bg-white/5 border border-white/10 text-white/70 text-[10px] font-bold uppercase tracking-[0.2em] flex items-center gap-2">
             <span className="text-white">✓</span>
-            Trusted by 1,200+ Members
+            1,200+ Members Coached Since 2018
           </div>
         </div>
 
@@ -61,7 +61,7 @@ export default function CtaBanner() {
               No experience needed. Start at your own pace.
             </p>
             <p className="font-body text-white/30 text-[10px] uppercase tracking-widest mt-1">
-              No long-term commitment · Cancel anytime
+              Monthly plans: no lock-in · Cancel anytime
             </p>
           </div>
         </div>

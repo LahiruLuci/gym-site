@@ -21,7 +21,7 @@ const PROGRAMS = [
     target: "Beginner to Intermediate",
     duration: "8–12 Weeks",
     frequency: "4 Sessions / Week",
-    outcome: "Lose 5–10kg body fat",
+    outcome: "Fat-loss progress, tracked weekly",
     image: "/assets/daniel-apodaca-WdoQio6HPVA-unsplash.webp",
     tags: ["High Intensity", "Most Popular"]
   },
@@ -39,25 +39,25 @@ const PROGRAMS = [
     target: "Intermediate to Advanced",
     duration: "12 Weeks",
     frequency: "5 Sessions / Week",
-    outcome: "Add 3–6kg lean muscle",
+    outcome: "Lean muscle and strength progress",
     image: "/assets/muscles-builder.webp",
     tags: ["Heavy Lifting", "Advanced"]
   },
   {
     id: "personal-training",
-    name: "Elite 1-on-1 Coaching",
+    name: "1-on-1 Personal Coaching",
     category: "Personal Training",
     hook: "A fully bespoke training system designed exclusively for your exact biology.",
-    desc: "Work directly with our senior coaches. Every set, rep, and meal is dictated by your personal progression data. No guesswork, just guaranteed results.",
+    desc: "Work directly with our senior coaches. Every set, rep, and meal is dictated by your personal progression data. No guesswork — clear structure, honest feedback and measurable progress reviews.",
     benefits: [
-      "100% custom training & diet plans",
+      "Fully custom training & diet plans",
       "Real-time form correction",
-      "24/7 coach messaging access"
+      "Coach messaging support, Mon – Sat"
     ],
     target: "All Levels (Highly Customized)",
     duration: "Ongoing",
     frequency: "Tailored to you",
-    outcome: "Guaranteed Goal Achievement",
+    outcome: "Measurable progress reviews",
     image: "/assets/professional.webp",
     tags: ["Premium", "Customized"]
   },

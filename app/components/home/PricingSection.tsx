@@ -20,7 +20,7 @@ const PLANS = [
       "Group classes (2/week)",
       "Locker & shower",
     ],
-    missing: ["Personalized coaching", "Custom diet plan", "24/7 access"],
+    missing: ["Personalized coaching", "Custom diet plan", "Guest passes"],
     cta: "Get Started",
   },
   {
@@ -28,9 +28,9 @@ const PLANS = [
     name: "Pro",
     tag: "Most Popular",
     monthly: 8000,
-    yearly: 6500,
+    yearly: 6400,
     highlight: true,
-    badge: "★  Most Popular",
+    badge: "Most Popular",
     features: [
       "Everything in Starter",
       "Unlimited group classes",
@@ -39,7 +39,7 @@ const PLANS = [
       "Nutrition guidance",
       "Monthly assessments",
     ],
-    missing: ["Custom diet plan", "24/7 access"],
+    missing: ["Custom diet plan", "Guest passes"],
     cta: "Join Pro",
   },
   {
@@ -47,16 +47,16 @@ const PLANS = [
     name: "Elite",
     tag: "Full Package",
     monthly: 12000,
-    yearly: 9800,
+    yearly: 9600,
     highlight: false,
-    badge: "◆  Best Value",
+    badge: "Best Value",
     features: [
       "Everything in Pro",
       "1-on-1 personal trainer",
       "Custom diet plan",
-      "24/7 gym access",
       "Recovery & mobility",
-      "Priority trainer access",
+      "Priority booking",
+      "2 guest passes / month",
     ],
     missing: [],
     cta: "Go Elite",
@@ -165,7 +165,7 @@ function PlanCard({ plan, isYearly }: { plan: typeof PLANS[0]; isYearly: boolean
         {/* Price */}
         <div className="mb-8 pb-8 border-b border-white/8">
           <div className="flex items-start gap-1.5">
-            <span className={`font-body text-xs font-bold mt-2 ${plan.highlight ? "text-white/50" : "text-white/25"}`}>LKR</span>
+            <span className={`font-body text-xs font-bold mt-2 ${plan.highlight ? "text-white/50" : "text-white/25"}`}>Rs.</span>
             <div>
               <span className={`font-heading text-6xl leading-none ${plan.highlight ? "text-primary" : "text-white"}`}>
                 {price.toLocaleString()}
@@ -175,7 +175,7 @@ function PlanCard({ plan, isYearly }: { plan: typeof PLANS[0]; isYearly: boolean
               </p>
               {isYearly && (
                 <p className="text-primary text-[10px] font-bold uppercase tracking-widest mt-1">
-                  Save LKR {((plan.monthly - plan.yearly) * 12).toLocaleString()} /yr
+                  Save Rs. {((plan.monthly - plan.yearly) * 12).toLocaleString()} /yr
                 </p>
               )}
             </div>
@@ -197,13 +197,13 @@ function PlanCard({ plan, isYearly }: { plan: typeof PLANS[0]; isYearly: boolean
             </li>
           ))}
           {plan.missing.map((f, i) => (
-            <li key={`x-${i}`} className="flex items-center gap-3 opacity-30">
-              <div className="w-5 h-5 rounded-full border border-white/10 flex items-center justify-center shrink-0">
-                <svg className="w-2.5 h-2.5 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <li key={`x-${i}`} className="flex items-center gap-3" title="Not included in this plan">
+              <div className="w-5 h-5 rounded-full border border-white/30 flex items-center justify-center shrink-0">
+                <svg className="w-2.5 h-2.5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </div>
-              <span className="text-sm font-body text-white/20 line-through">{f}</span>
+              <span className="text-sm font-body text-white/50 line-through decoration-white/40">{f}</span>
             </li>
           ))}
         </ul>
@@ -255,7 +255,7 @@ export default function PricingSection() {
             <span className="text-gradient">Your Best Self</span>
           </h2>
           <p className="font-body text-muted text-lg max-w-lg mx-auto">
-            Flexible plans built for every goal. No hidden fees, no long-term lock-ins — just results.
+            Flexible plans built for every goal, in rupees with no hidden fees. Yearly plans are 20% less per month, billed annually.
           </p>
         </div>
 
@@ -293,7 +293,7 @@ export default function PricingSection() {
         <div className="flex flex-wrap justify-center gap-x-10 gap-y-3 mt-14">
           {[
             { icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z", label: "No hidden fees" },
-            { icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", label: "Cancel anytime" },
+            { icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", label: "Monthly: cancel anytime" },
             { icon: "M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z", label: "Free intro session" },
             { icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z", label: "Expert coaches" },
           ].map((b, i) => (
@@ -305,6 +305,14 @@ export default function PricingSection() {
             </div>
           ))}
         </div>
+
+        {/* ── Small print (matches /terms) ─────────────────── */}
+        <p className="mx-auto mt-10 max-w-3xl text-center font-body text-xs leading-relaxed text-white/45">
+          Prices in Sri Lankan rupees (Rs.). Yearly prices are per month, billed annually, and are exactly 20% less than monthly.
+          No joining fee on annual plans. Pro and Elite members may freeze for up to 1 month per year.
+          Monthly plans have no lock-in and can be cancelled anytime before the next billing date.
+          Opening hours: Mon – Sat 5 AM – 10 PM, Sun 6 AM – 8 PM.
+        </p>
 
       </div>
     </section>

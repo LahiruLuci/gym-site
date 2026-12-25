@@ -1,163 +1,107 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
+// Honest process content: no before/after sliders, no invented person
+// results. A buyer can later add real, consented member stories here.
 
-const TRANSFORMATIONS = [
+const JOURNEY = [
   {
-    name: "Kasun P.",
-    result: "Lost 12kg in 3 months",
-    time: "90 Day Transformation",
-    program: "Fat Loss Program",
-    trainer: "Sarah Jen",
-    beforeImg: "/assets/men-1.webp",
-    afterImg: "/assets/men-1-trasform.png",
+    phase: "Week 1",
+    title: "Assess & Set The Target",
+    desc: "Movement screen, goal conversation and starting measurements. Your coach builds the plan around your schedule, experience and any injuries.",
+    focus: "Free intro + assessment",
+    img: "/assets/beginner.webp",
+    alt: "Coach assessing a new member at Fitness Gym Colombo",
   },
   {
-    name: "Priya M.",
-    result: "Gained 8kg muscle mass",
-    time: "6 Month Journey",
-    program: "Strength Training",
-    trainer: "John Silva",
-    beforeImg: "/assets/girl-1.webp",
-    afterImg: "/assets/girl-1-trasform.png",
+    phase: "Weeks 2–4",
+    title: "Build The Base",
+    desc: "Learn the main lifts with coached technique, set training days you can actually keep, and dial in protein, sleep and daily steps.",
+    focus: "Technique + habits",
+    img: "/assets/train-hard.webp",
+    alt: "Member learning strength technique with a coach",
   },
   {
-    name: "Dante R.",
-    result: "Lost 20kg — Stage Ready",
-    time: "8 Month Transformation",
-    program: "Athlete Performance",
-    trainer: "Mike Ty",
-    beforeImg: "/assets/men-2.webp",
-    afterImg: "/assets/men-2-trasform.png",
+    phase: "Weeks 5–8",
+    title: "Progress Every Week",
+    desc: "Loads, reps or sets move up in small tracked steps. Weekly check-ins adjust training and food based on what the numbers say.",
+    focus: "Tracked progression",
+    img: "/assets/muscles-builder.webp",
+    alt: "Member training with progressive overload",
+  },
+  {
+    phase: "Weeks 9–12",
+    title: "Re-Test & Next Goal",
+    desc: "Re-measure, compare with Week 1, review what worked, and set the next 12-week target with your coach. No guesswork, no hype.",
+    focus: "Measure + plan ahead",
+    img: "/assets/group-energy.webp",
+    alt: "Members training together in a group session in Colombo",
   },
 ];
 
 const QUOTES = [
   {
-    quote: "I never thought I could achieve this level of fitness. The trainers at Fitness Gym pushed me beyond what I thought was possible. I'm a completely different person.",
+    quote: "I never thought I could achieve this level of fitness. The coaches pushed me beyond what I thought was possible, and the weekly check-ins kept me honest.",
     name: "Nadeesha K.",
-    context: "Lost 8kg · Gained confidence",
-    stars: 5,
-    img: "/assets/girl-1-trasform.png",
+    context: "Fat Loss Program member",
+    img: "/assets/girl-1.webp",
   },
   {
     quote: "Starting at zero fitness, the team built me up week by week. The community here is electric. I look forward to every single session now.",
     name: "Rayan F.",
-    context: "Beginner → 5K runner in 10 weeks",
-    stars: 5,
-    img: "/assets/men-1-trasform.png",
+    context: "Beginner Program member",
+    img: "/assets/men-1.webp",
   },
   {
-    quote: "As a working professional, I needed efficiency. Fitness Gym's elite program delivered more results in 3 months than 2 years at other gyms.",
-    name: "Dante R.",
-    context: "20kg lost · Full body recomp",
-    stars: 5,
-    img: "/assets/men-2-trasform.png",
+    quote: "As a working professional, I needed efficiency. Structured sessions, a coach who knows my name, and a plan that fits my week — that is why I stayed.",
+    name: "Chamath R.",
+    context: "Strength Training member",
+    img: "/assets/men-2.webp",
   },
 ];
 
 const STATS = [
-  { num: "500+",  label: "Transformations" },
-  { num: "1,200+", label: "Members" },
-  { num: "98%",  label: "Success Rate" },
-  { num: "4.9★", label: "Avg Rating" },
+  { num: "500+",   label: "Transformations" },
+  { num: "1,200+", label: "Members Coached" },
+  { num: "8",      label: "Years in Colombo" },
+  { num: "3",      label: "Certified Coaches" },
 ];
 
-// ─── Before/After Slider Card ─────────────────────────────────────────────────
+// ─── Journey Card ─────────────────────────────────────────────────────────────
 
-function BeforeAfterCard({ t, index }: { t: typeof TRANSFORMATIONS[0]; index: number }) {
-  const [sliderPos, setSliderPos] = useState(50); // percent
-  const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const updateSlider = useCallback((clientX: number) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const pct = Math.min(Math.max(((clientX - rect.left) / rect.width) * 100, 2), 98);
-    setSliderPos(pct);
-  }, []);
-
+function JourneyCard({ step, index }: { step: typeof JOURNEY[0]; index: number }) {
   return (
     <div
-      className="group relative overflow-hidden bg-black border border-white/10 hover:border-primary/40 transition-all duration-500 hover:shadow-[0_0_60px_-10px_rgba(255,45,45,0.3)]"
+      className="group relative flex flex-col overflow-hidden bg-zinc-950 border border-white/10 hover:border-primary/40 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-16px_rgba(255,45,45,0.25)]"
       style={{ animationDelay: `${index * 150}ms` }}
     >
-      {/* Time Badge — top left */}
-      <div className="absolute top-3 left-3 z-30 px-2 py-1 bg-primary text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.15em] max-w-[55%] truncate">
-        {t.time}
+      <div className="relative h-48 overflow-hidden">
+        <Image
+          src={step.img}
+          alt={step.alt}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+          className="object-cover brightness-75 group-hover:brightness-95 group-hover:scale-105 transition-all duration-700"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-zinc-950 via-transparent to-transparent" />
+        <span className="absolute top-3 left-3 px-2.5 py-1 bg-primary text-white text-[10px] font-bold uppercase tracking-[0.15em]">
+          {step.phase}
+        </span>
+        <span className="absolute bottom-3 right-4 font-heading text-4xl text-white/25 leading-none">
+          0{index + 1}
+        </span>
       </div>
-
-      {/* Before / After Labels — top right */}
-      <div className="absolute top-3 right-3 z-30 flex gap-1">
-        <span className="px-2 py-1 bg-black/70 backdrop-blur-sm text-white/60 text-[8px] sm:text-[9px] font-bold uppercase tracking-widest">Before</span>
-        <span className="px-2 py-1 bg-primary/80 backdrop-blur-sm text-white text-[8px] sm:text-[9px] font-bold uppercase tracking-widest">After</span>
-      </div>
-
-      {/* ── Slider Container ─────────────────────────────────────── */}
-      <div
-        ref={containerRef}
-        className="relative h-[380px] select-none cursor-ew-resize overflow-hidden"
-        onMouseDown={(e) => { setIsDragging(true); updateSlider(e.clientX); }}
-        onMouseMove={(e) => isDragging && updateSlider(e.clientX)}
-        onMouseUp={() => setIsDragging(false)}
-        onMouseLeave={() => setIsDragging(false)}
-        onTouchStart={(e) => { setIsDragging(true); updateSlider(e.touches[0].clientX); }}
-        onTouchMove={(e) => updateSlider(e.touches[0].clientX)}
-        onTouchEnd={() => setIsDragging(false)}
-      >
-        {/* AFTER image (base layer — full color) */}
-        <div className="absolute inset-0">
-          <Image src={t.afterImg} alt="After" fill className="object-cover" />
-          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
-        </div>
-
-        {/* BEFORE image (clipped layer — grayscale) */}
-        <div
-          className="absolute inset-0 overflow-hidden"
-          style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
-        >
-          <Image src={t.beforeImg} alt="Before" fill className="object-cover grayscale brightness-75" />
-          <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
-        </div>
-
-        {/* Divider Line */}
-        <div
-          className="absolute top-0 bottom-0 z-20 flex items-center justify-center"
-          style={{ left: `${sliderPos}%`, transform: "translateX(-50%)" }}
-        >
-          <div className="w-[2px] h-full bg-white/80 shadow-[0_0_12px_rgba(255,255,255,0.5)]" />
-          {/* Handle */}
-          <div className="absolute w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(255,45,45,0.6)] border-2 border-primary">
-            <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M8 9l-4 3 4 3M16 9l4 3-4 3" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Info Footer ──────────────────────────────────────────── */}
-      <div className="p-4 sm:p-6 bg-zinc-950 border-t border-white/5">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0">
-            <p className="font-heading text-white text-lg sm:text-2xl uppercase tracking-wide mb-1 truncate">{t.name}</p>
-            <p className="text-primary font-bold text-xs sm:text-sm uppercase tracking-[0.1em] sm:tracking-[0.15em] leading-tight">{t.result}</p>
-          </div>
-          <div className="text-right shrink-0">
-            <p className="text-white/30 text-[9px] uppercase tracking-widest mb-1">Program</p>
-            <p className="text-white/70 text-[10px] sm:text-xs font-bold uppercase">{t.program}</p>
-          </div>
-        </div>
-        <div className="mt-3 pt-3 border-t border-white/5 flex items-center gap-2">
-          <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-          <span className="text-white/40 text-[9px] uppercase tracking-widest">Coached by</span>
-          <span className="text-white text-[10px] sm:text-[11px] font-bold uppercase">{t.trainer}</span>
-        </div>
+      <div className="flex flex-col flex-grow p-6">
+        <h3 className="font-heading text-2xl text-white uppercase tracking-wide leading-tight mb-3">
+          {step.title}
+        </h3>
+        <p className="font-body text-white/60 text-sm leading-relaxed flex-grow">{step.desc}</p>
+        <p className="mt-5 pt-4 border-t border-white/5 font-accent text-primary text-[10px] font-bold uppercase tracking-[0.25em]">
+          {step.focus}
+        </p>
       </div>
     </div>
   );
@@ -179,15 +123,6 @@ function QuoteCard({ q, index }: { q: typeof QUOTES[0]; index: number }) {
         &ldquo;
       </div>
 
-      {/* Stars */}
-      <div className="flex gap-1 mb-5 relative z-10">
-        {Array.from({ length: q.stars }).map((_, s) => (
-          <svg key={s} className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-          </svg>
-        ))}
-      </div>
-
       {/* Quote text */}
       <p className="font-body text-white/80 text-base leading-relaxed flex-grow mb-8 italic relative z-10">
         &ldquo;{q.quote}&rdquo;
@@ -202,14 +137,6 @@ function QuoteCard({ q, index }: { q: typeof QUOTES[0]; index: number }) {
           <p className="font-heading text-white text-lg tracking-widest">{q.name}</p>
           <span className="text-primary text-[10px] font-bold uppercase tracking-[0.2em]">{q.context}</span>
         </div>
-        {/* Verified badge */}
-        <div className="ml-auto">
-          <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
-            <svg className="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-        </div>
       </div>
     </div>
   );
@@ -219,7 +146,7 @@ function QuoteCard({ q, index }: { q: typeof QUOTES[0]; index: number }) {
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-32 bg-black relative overflow-hidden border-t border-white/5">
+    <section id="journey" className="scroll-mt-24 py-32 bg-black relative overflow-hidden border-t border-white/5">
       {/* ── Ambient background ─────────────────────────────────── */}
       <div className="absolute -top-60 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-primary/4 blur-[180px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/3 blur-[140px] rounded-full pointer-events-none" />
@@ -227,7 +154,7 @@ export default function TestimonialsSection() {
       {/* ── Ghost typography ───────────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.025] select-none flex items-center">
         <span className="font-heading text-[20vw] whitespace-nowrap text-white leading-none tracking-tighter">
-          RESULTS&nbsp;RESULTS&nbsp;
+          JOURNEY&nbsp;JOURNEY&nbsp;
         </span>
       </div>
 
@@ -245,27 +172,27 @@ export default function TestimonialsSection() {
 
         {/* ── Section Header ─────────────────────────────────── */}
         <div className="max-w-3xl mb-20">
-          <span className="font-accent text-primary uppercase tracking-[0.4em] text-sm mb-4 block">Proof System</span>
+          <span className="font-accent text-primary uppercase tracking-[0.4em] text-sm mb-4 block">The Process</span>
           <h2 className="font-heading text-5xl md:text-7xl text-white uppercase leading-[0.88] tracking-tighter mb-6">
-            Real Results.{" "}
-            <span className="text-transparent" style={{ WebkitTextStroke: "2px #ff2d2d" }}>Real</span>{" "}
-            <span className="text-gradient">Transformations.</span>
+            Your First{" "}
+            <span className="text-transparent" style={{ WebkitTextStroke: "2px #ff2d2d" }}>12</span>{" "}
+            <span className="text-gradient">Weeks.</span>
           </h2>
           <p className="font-body text-muted text-lg max-w-lg border-l-2 border-primary pl-6">
-            See how our members changed their bodies — and their lives. Drag the slider to see the difference.
+            No miracle promises. A clear 12-week process — assess, build, progress, re-test — coached in Colombo since 2018.
           </p>
         </div>
 
-        {/* ── Transformation Cards (Before/After Sliders) ───── */}
+        {/* ── 12-Week Journey Cards ─────────────────────────── */}
         <div className="mb-6">
           <div className="flex items-center gap-4 mb-8">
             <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
-            <span className="font-accent text-white/40 text-xs uppercase tracking-[0.35em]">Drag to Compare — Visual Proof</span>
+            <span className="font-accent text-white/40 text-xs uppercase tracking-[0.35em]">Week 1 to Week 12 — How Coaching Works</span>
             <div className="flex-1 h-px bg-white/5" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TRANSFORMATIONS.map((t, i) => (
-              <BeforeAfterCard key={i} t={t} index={i} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+            {JOURNEY.map((step, i) => (
+              <JourneyCard key={step.phase} step={step} index={i} />
             ))}
           </div>
         </div>
@@ -295,7 +222,7 @@ export default function TestimonialsSection() {
           <div className="relative z-10">
             <p className="font-accent text-primary uppercase tracking-[0.4em] text-sm mb-2">You Could Be Next</p>
             <h3 className="font-heading text-4xl md:text-5xl text-white uppercase tracking-tighter">
-              Start Your Transformation Today
+              Start Your First 12 Weeks
             </h3>
           </div>
 

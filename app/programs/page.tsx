@@ -48,7 +48,7 @@ export default function ProgramsPage() {
               TRAINING PROGRAMS // TRAINING PROGRAMS // TRAINING PROGRAMS //
             </div>
             <div className="font-heading text-[12vw] leading-none whitespace-nowrap text-white" style={{ transform: "translateX(-15%)" }}>
-              FITNESS ELITE // FITNESS ELITE // FITNESS ELITE // FITNESS ELITE //
+              FITNESS GYM COLOMBO // FITNESS GYM COLOMBO // FITNESS GYM COLOMBO //
             </div>
           </div>
 
@@ -62,7 +62,7 @@ export default function ProgramsPage() {
                 <div className="inline-flex items-center gap-3 px-5 py-2 bg-white/5 border border-white/10 rounded-full mb-8 backdrop-blur-md shadow-[0_0_20px_rgba(0,0,0,0.5)]">
                   <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                   <span className="font-accent text-white/70 text-[10px] uppercase tracking-[0.3em]">
-                    Elite Performance Paths
+                    Coaching Paths — Colombo 03
                   </span>
                 </div>
                 
@@ -99,7 +99,7 @@ export default function ProgramsPage() {
                          </div>
                        ))}
                      </div>
-                     <span>Joined by 5k+</span>
+                     <span>1,200+ members coached</span>
                   </div>
                 </div>
               </div>

@@ -34,7 +34,7 @@ const GALLERY_ITEMS = [
     type: "image" as const,
     src:  "/assets/elite-coaching.webp",
     alt:  "Trainer coaching a member through form correction",
-    label: "Elite Coaching",
+    label: "Personal Coaching",
     span:  "",
   },
   {
@@ -265,7 +265,7 @@ export default function GallerySection() {
             <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-primary/40" />
 
             <div className="relative z-10 text-center sm:text-left">
-              <p className="font-accent text-primary uppercase tracking-[0.35em] text-xs mb-1">Tustin / Irvine, CA</p>
+              <p className="font-accent text-primary uppercase tracking-[0.35em] text-xs mb-1">Colombo 03, Sri Lanka</p>
               <h3 className="font-heading text-3xl md:text-4xl text-white uppercase tracking-tighter">
                 Come See It For Yourself
               </h3>

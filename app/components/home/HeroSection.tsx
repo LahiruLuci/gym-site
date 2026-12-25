@@ -64,12 +64,11 @@ const GOALS: Goal[] = [
   },
 ];
 
-function LineIcon({ name, className = "h-5 w-5" }: { name: Goal["icon"] | "star" | "clock" | "arrow" | "check"; className?: string }) {
+function LineIcon({ name, className = "h-5 w-5" }: { name: Goal["icon"] | "clock" | "arrow" | "check"; className?: string }) {
   const paths: Record<string, React.ReactNode> = {
     flame: <path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1-4 2 1.2 3 3.2 3 5.5A8 8 0 0 1 4 12c0-4 3-6 5-9 0 2 .8 3.2 2 4-.3-1.3 0-2.8 1-4Z" />,
     dumbbell: <path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11" />,
     activity: <path d="M3 12h4l2.5-6 4 12L16 12h5" />,
-    star: <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z" />,
     clock: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>,
     arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
     check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
@@ -164,7 +163,7 @@ export default function HeroSection() {
         <div className="min-w-0">
           <p className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-primary sm:text-xs">
             <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
-            The Best Gym in Tustin, CA
+            Colombo&apos;s home for strength & fat loss
           </p>
 
           <div key={goal.id} className="hero-fade-up">
@@ -257,11 +256,11 @@ export default function HeroSection() {
             {/* Bottom gradient for overlay legibility */}
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/20" aria-hidden="true" />
 
-            {/* Rating overlay */}
+            {/* Location / free-intro badge (no invented rating) */}
             <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-3 pr-4 text-neutral-950 shadow-lg backdrop-blur">
-              <LineIcon name="star" className="h-4 w-4 text-primary" />
-              <span className="text-sm font-extrabold">4.9</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Avg rating</span>
+              <LineIcon name="check" className="h-4 w-4 text-primary" />
+              <span className="text-sm font-extrabold">Free intro</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Colombo 03</span>
             </div>
 
             {/* Counter */}

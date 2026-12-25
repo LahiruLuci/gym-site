@@ -8,13 +8,13 @@ export default function TrainersSection() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal">
           <div>
-            <span className="font-accent text-primary uppercase tracking-[0.4em] text-sm mb-4 block">The Experts</span>
+            <span className="font-accent text-primary uppercase tracking-[0.4em] text-sm mb-4 block">Certified Coaches</span>
             <h2 className="font-heading text-5xl md:text-7xl text-white uppercase leading-[0.9] tracking-tighter">
-              Meet Our <span className="text-gradient">Trainers</span>
+              Meet Your <span className="text-gradient">Trainers</span>
             </h2>
           </div>
           <p className="font-body text-muted text-lg max-w-sm border-l-2 border-primary pl-6">
-            Expert coaches dedicated to your transformation. These people will help you succeed.
+            Three certified coaches, one standard: structured training, honest feedback and progress you can measure.
           </p>
         </div>
 

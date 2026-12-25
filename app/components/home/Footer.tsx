@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-const ADDRESS = "123 Fitness Ave, Colombo 03";
+const ADDRESS = "123 Fitness Ave, Colombo 03, Sri Lanka";
 const MAPS_QUERY = encodeURIComponent(ADDRESS);
 const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAPS_QUERY}`;
 
@@ -22,8 +22,8 @@ const CONTACT_ITEMS = [
   },
   {
     icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
-    text: "hello@dezone.lk",
-    href: "mailto:hello@dezone.lk",
+    text: "hello@fitnessgym.lk",
+    href: "mailto:hello@fitnessgym.lk",
   },
   {
     icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z",
@@ -48,7 +48,7 @@ export default function Footer() {
               Fitness <span className="text-primary">Gym</span>
             </div>
             <p className="font-body text-white/60 text-sm leading-relaxed mb-8 max-w-xs mx-auto md:mx-0">
-              Train hard. Stay strong. Transform your life. Elite coaching and real results for those who refuse to settle.
+              Colombo&apos;s home for strength and fat loss since 2018. Certified coaches, structured programs and a community that shows up.
             </p>
             <Link
               href="/join"
@@ -135,11 +135,11 @@ export default function Footer() {
               <p className="text-primary text-[10px] uppercase tracking-[0.2em] mb-1 font-bold">Opening Hours</p>
               <div className="flex justify-between items-center text-sm font-body">
                 <span className="text-white">Mon – Sat</span>
-                <span className="text-white/60">6AM – 10PM</span>
+                <span className="text-white/60">5 AM – 10 PM</span>
               </div>
               <div className="flex justify-between items-center text-sm font-body mt-1">
                 <span className="text-white">Sunday</span>
-                <span className="text-primary font-bold">Closed</span>
+                <span className="text-white/60">6 AM – 8 PM</span>
               </div>
             </div>
 
@@ -149,7 +149,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="font-body text-white/40 text-xs">
-            © {new Date().getFullYear()} Fitness Gym. All rights reserved.
+            © {new Date().getFullYear()} Fitness Gym, Colombo 03, Sri Lanka. All rights reserved.
           </p>
           <div className="flex gap-6">
             <Link href="/privacy" className="font-body text-white/40 text-xs hover:text-primary transition-colors duration-300 uppercase tracking-wider">Privacy Policy</Link>

@@ -18,10 +18,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
-  if (!post) return { title: "Article Not Found | Fitness Gym" };
+  if (!post) return { title: "Article Not Found" };
   return {
-    title: `${post.title} | Fitness Gym`,
+    title: post.title,
     description: post.desc,
+    openGraph: {
+      type: "article",
+      title: `${post.title} | Fitness Gym Colombo`,
+      description: post.desc,
+    },
   };
 }
 
@@ -111,7 +116,7 @@ export default async function BlogArticlePage({
               Put This Into Practice
             </h2>
             <p className="font-body text-white/60 leading-relaxed mb-6">
-              Reading is step one. Book a free intro session and a Fitness Gym coach will turn this into a plan built for your goal.
+              Reading is step one. Book a free intro session and a Fitness Gym Colombo coach will turn this into a plan built for your goal.
             </p>
             <Link href="/join" className="inline-block bg-primary px-8 py-4 font-body text-xs font-bold uppercase tracking-[0.25em] text-white hover:bg-white hover:text-primary transition-all">
               Book Free Intro

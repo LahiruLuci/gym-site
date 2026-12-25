@@ -55,9 +55,9 @@ export default function LegalPage({
         ))}
 
         <p className="font-body text-sm text-white/40 leading-relaxed border-t border-white/10 pt-8 mt-14">
-          Questions about this page? Contact Fitness Gym at{" "}
-          <a href="mailto:hello@dezone.lk" className="text-primary font-bold hover:underline">
-            hello@dezone.lk
+          Questions about this page? Contact Fitness Gym, 123 Fitness Ave, Colombo 03, Sri Lanka, at{" "}
+          <a href="mailto:hello@fitnessgym.lk" className="text-primary font-bold hover:underline">
+            hello@fitnessgym.lk
           </a>{" "}
           or{" "}
           <a href="tel:+94771234567" className="text-primary font-bold hover:underline">
