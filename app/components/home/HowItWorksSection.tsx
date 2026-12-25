@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Dispatch, SetStateAction } from "react";
-import { STEPS, IMAGES } from "@/app/lib/data";
+import { STEPS } from "@/app/lib/data";
 
 interface HowItWorksSectionProps {
   activeStep: number;
@@ -14,7 +15,6 @@ interface HowItWorksSectionProps {
 export default function HowItWorksSection({
   activeStep,
   setActiveStep,
-  isStepAutoPlaying,
   setIsStepAutoPlaying,
 }: HowItWorksSectionProps) {
   return (
@@ -122,9 +122,9 @@ export default function HowItWorksSection({
 
           {/* CTA */}
           <div className="mt-16 pt-12 border-t border-white/10 relative z-10">
-            <button className="px-10 py-5 bg-primary text-white font-body text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-primary hover:scale-105 transition-all duration-300 w-fit shadow-[0_0_30px_rgba(255,45,45,0.2)] hover:shadow-[0_0_50px_rgba(255,45,45,0.4)] cursor-pointer">
+            <Link href="/join" className="inline-block px-10 py-5 bg-primary text-white font-body text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-primary hover:scale-105 transition-all duration-300 w-fit shadow-[0_0_30px_rgba(255,45,45,0.2)] hover:shadow-[0_0_50px_rgba(255,45,45,0.4)] cursor-pointer">
               Join Now
-            </button>
+            </Link>
           </div>
         </div>
       </div>

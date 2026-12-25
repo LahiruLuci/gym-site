@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, MouseEvent } from "react";
+import Link from "next/link";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -91,7 +92,7 @@ function PlanCard({ plan, isYearly }: { plan: typeof PLANS[0]; isYearly: boolean
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       style={{ transition: "transform 0.15s ease-out", willChange: "transform" }}
-      className={`relative flex flex-col overflow-hidden cursor-pointer select-none
+      className={`relative flex flex-col overflow-hidden select-none
         ${plan.highlight
           ? "border border-primary/60 shadow-[0_0_80px_-10px_rgba(255,45,45,0.5),inset_0_0_40px_-20px_rgba(255,45,45,0.1)]"
           : "border border-white/10 hover:border-white/25 shadow-[0_0_40px_-20px_rgba(0,0,0,0.8)]"
@@ -208,7 +209,7 @@ function PlanCard({ plan, isYearly }: { plan: typeof PLANS[0]; isYearly: boolean
         </ul>
 
         {/* CTA */}
-        <button className={`w-full py-4 font-body font-bold text-xs uppercase tracking-[0.25em] transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 group ${
+        <Link href={`/join?plan=${plan.name.toLowerCase()}&billing=${isYearly ? "yearly" : "monthly"}`} className={`w-full py-4 font-body font-bold text-xs uppercase tracking-[0.25em] transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 group ${
           plan.highlight
             ? "bg-primary text-white hover:bg-white hover:text-primary shadow-[0_0_30px_rgba(255,45,45,0.3)] hover:shadow-[0_0_50px_rgba(255,45,45,0.5)]"
             : "border border-white/15 text-white/70 hover:border-primary hover:text-white hover:bg-primary/10"
@@ -217,7 +218,7 @@ function PlanCard({ plan, isYearly }: { plan: typeof PLANS[0]; isYearly: boolean
           <svg className="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
-        </button>
+        </Link>
 
         <p className={`text-center text-[9px] uppercase tracking-widest mt-3 ${plan.highlight ? "text-white/30" : "text-white/15"}`}>
           Free intro session included
@@ -233,7 +234,7 @@ export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(false);
 
   return (
-    <section className="py-32 bg-zinc-950 relative overflow-hidden border-t border-white/5">
+    <section id="pricing" className="scroll-mt-24 py-32 bg-zinc-950 relative overflow-hidden border-t border-white/5">
 
       {/* ── Ambient background ─────────────────────────────── */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-primary/5 blur-[200px] rounded-full pointer-events-none" />

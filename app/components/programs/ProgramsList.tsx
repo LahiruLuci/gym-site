@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-
-// Reusing assets from the site
-const ASSETS = [
-  "/assets/home-page-hero-slider-1.webp",
-  "/assets/home-page-hero-slider-2.webp",
-  "/assets/home-page-hero-slider-3.webp",
-  "/assets/home-page-hero-slider-4.webp",
-];
+import Link from "next/link";
 
 const FILTERS = ["All", "Fat Loss", "Strength", "Performance", "Personal Training"];
 
@@ -108,13 +101,14 @@ const PROGRAMS = [
 
 export default function ProgramsList() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const filteredPrograms = PROGRAMS.filter(p => 
     activeFilter === "All" || p.category === activeFilter
   );
 
   return (
-    <section className="py-24 md:py-32 bg-zinc-950 relative overflow-hidden">
+    <section id="programs-list" className="scroll-mt-24 py-24 md:py-32 bg-zinc-950 relative overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-primary/3 blur-[180px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/4 left-0 w-[500px] h-[500px] bg-primary/2 blur-[150px] rounded-full pointer-events-none" />
@@ -153,10 +147,11 @@ export default function ProgramsList() {
 
         {/* ── Programs List (Horizontal Blocks) ── */}
         <div className="flex flex-col gap-12 lg:gap-20">
-          {filteredPrograms.map((prog, idx) => (
-            <div 
-              key={prog.id} 
-              className="group relative flex flex-col lg:flex-row items-stretch border border-white/5 bg-black hover:border-primary/30 transition-colors duration-500 overflow-hidden"
+          {filteredPrograms.map((prog) => (
+            <div
+              key={prog.id}
+              id={prog.id}
+              className="scroll-mt-28 group relative flex flex-col lg:flex-row items-stretch border border-white/5 bg-black hover:border-primary/30 transition-colors duration-500 overflow-hidden"
             >
               
               {/* ── 1. Image Section (Left) ── */}
@@ -198,7 +193,7 @@ export default function ProgramsList() {
                   {prog.name}
                 </h3>
                 <p className="font-accent text-white/80 text-sm md:text-base italic mb-6">
-                  "{prog.hook}"
+                  &quot;{prog.hook}&quot;
                 </p>
                 
                 <p className="font-body text-white/50 text-sm leading-relaxed mb-8 max-w-2xl">
@@ -253,14 +248,26 @@ export default function ProgramsList() {
 
                 {/* CTA */}
                 <div className="mt-auto flex flex-wrap gap-4">
-                  <button className="cursor-pointer px-8 py-4 bg-primary text-white font-body font-bold text-[11px] uppercase tracking-[0.25em] hover:bg-white hover:text-primary transition-all duration-300 shadow-[0_0_20px_rgba(255,45,45,0.2)] hover:shadow-[0_0_40px_rgba(255,45,45,0.4)] flex items-center gap-2 group/btn">
+                  <Link href={`/join?program=${prog.id}`} className="cursor-pointer px-8 py-4 bg-primary text-white font-body font-bold text-[11px] uppercase tracking-[0.25em] hover:bg-white hover:text-primary transition-all duration-300 shadow-[0_0_20px_rgba(255,45,45,0.2)] hover:shadow-[0_0_40px_rgba(255,45,45,0.4)] flex items-center gap-2 group/btn">
                     Join Program
                     <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </button>
-                  <button className="cursor-pointer px-8 py-4 bg-transparent text-white font-body font-bold text-[11px] uppercase tracking-[0.25em] border border-white/20 hover:border-white transition-all duration-300">
-                    View Details
+                  </Link>
+                  <button onClick={() => setExpandedId(expandedId === prog.id ? null : prog.id)} aria-expanded={expandedId === prog.id} className="cursor-pointer px-8 py-4 bg-transparent text-white font-body font-bold text-[11px] uppercase tracking-[0.25em] border border-white/20 hover:border-white transition-all duration-300">
+                    {expandedId === prog.id ? "Hide Details" : "View Details"}
                   </button>
                 </div>
+
+                {expandedId === prog.id && (
+                  <div className="mt-8 border border-primary/25 bg-primary/5 p-6">
+                    <p className="text-primary text-[10px] font-bold uppercase tracking-[0.25em] mb-3">Program Details</p>
+                    <ul className="space-y-2 font-body text-sm text-white/70 leading-relaxed">
+                      <li><span className="text-white font-bold">Who it is for:</span> {prog.target}</li>
+                      <li><span className="text-white font-bold">Schedule:</span> {prog.frequency} over {prog.duration}</li>
+                      <li><span className="text-white font-bold">Expected outcome:</span> {prog.outcome}</li>
+                      <li><span className="text-white font-bold">First step:</span> Book a free intro session and a coach will confirm this program fits your goal before you commit.</li>
+                    </ul>
+                  </div>
+                )}
 
               </div>
             </div>

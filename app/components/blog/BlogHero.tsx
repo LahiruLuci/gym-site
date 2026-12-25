@@ -85,14 +85,14 @@ export default function BlogHero() {
         <div className="flex whitespace-nowrap animate-marquee">
            {[...Array(4)].map((_, i) => (
               <div key={i} className="flex items-center gap-12 mx-6">
-                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">///</span>
-                <span className="font-heading text-primary/70 text-xl md:text-2xl uppercase tracking-widest hover:text-primary transition-colors cursor-pointer">Training Protocols</span>
-                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">///</span>
-                <span className="font-heading text-white/50 text-xl md:text-2xl uppercase tracking-widest hover:text-white transition-colors cursor-pointer">Nutritional Science</span>
-                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">///</span>
-                <span className="font-heading text-white/50 text-xl md:text-2xl uppercase tracking-widest hover:text-white transition-colors cursor-pointer">Recovery Systems</span>
-                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">///</span>
-                <span className="font-heading text-white/50 text-xl md:text-2xl uppercase tracking-widest hover:text-white transition-colors cursor-pointer">Mindset Engineering</span>
+                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">{'///'}</span>
+                <span className="font-heading text-primary/70 text-xl md:text-2xl uppercase tracking-widest hover:text-primary transition-colors">Training Protocols</span>
+                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">{'///'}</span>
+                <span className="font-heading text-white/50 text-xl md:text-2xl uppercase tracking-widest hover:text-white transition-colors">Nutritional Science</span>
+                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">{'///'}</span>
+                <span className="font-heading text-white/50 text-xl md:text-2xl uppercase tracking-widest hover:text-white transition-colors">Recovery Systems</span>
+                <span className="font-accent text-white/20 text-[10px] uppercase tracking-[0.4em]">{'///'}</span>
+                <span className="font-heading text-white/50 text-xl md:text-2xl uppercase tracking-widest hover:text-white transition-colors">Mindset Engineering</span>
               </div>
            ))}
         </div>

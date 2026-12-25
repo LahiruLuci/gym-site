@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { IMAGES } from "@/app/lib/data";
 
 export default function GymStorySection() {
@@ -18,7 +19,7 @@ export default function GymStorySection() {
             Our Story
           </span>
           <h2 className="font-heading text-5xl md:text-7xl lg:text-8xl text-white uppercase leading-[0.85] tracking-tighter mb-8">
-            It didn't start as a gym.<br />
+            It didn&apos;t start as a gym.<br />
             <span className="text-white/30">It started as a mission.</span>
           </h2>
         </div>
@@ -48,7 +49,7 @@ export default function GymStorySection() {
             <div className="absolute -bottom-10 lg:-bottom-16 -right-4 lg:-right-12 z-30 w-[90%] md:w-[380px] p-8 bg-zinc-950/80 backdrop-blur-xl border border-white/10 border-l-4 border-l-primary shadow-2xl transition-transform duration-500 group-hover:-translate-y-2">
               <svg className="w-10 h-10 text-primary/40 mb-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
               <p className="font-heading text-2xl text-white uppercase tracking-widest leading-snug mb-6">
-                "We don't just train bodies.<br/>We build discipline."
+                &quot;We don&apos;t just train bodies.<br/>We build discipline.&quot;
               </p>
               <div className="flex items-center gap-4 border-t border-white/10 pt-5">
                 <div className="w-12 h-12 rounded-full border border-primary/50 overflow-hidden relative">
@@ -130,13 +131,13 @@ export default function GymStorySection() {
                  </p>
                </div>
 
-               <button className="cursor-pointer group relative overflow-hidden px-12 py-5 bg-primary text-white font-body font-bold text-[13px] uppercase tracking-[0.25em] shadow-[0_0_40px_rgba(255,45,45,0.4)] hover:shadow-[0_0_60px_rgba(255,45,45,0.7)] transition-all duration-300 border border-primary/50">
+               <Link href="/join" className="inline-block cursor-pointer group relative overflow-hidden px-12 py-5 bg-primary text-white font-body font-bold text-[13px] uppercase tracking-[0.25em] shadow-[0_0_40px_rgba(255,45,45,0.4)] hover:shadow-[0_0_60px_rgba(255,45,45,0.7)] transition-all duration-300 border border-primary/50">
                   <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
                   <span className="relative z-10 flex items-center justify-center gap-3">
                     Join Us Today
                     <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                   </span>
-               </button>
+               </Link>
             </div>
 
           </div>

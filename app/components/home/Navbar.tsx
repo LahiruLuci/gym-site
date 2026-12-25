@@ -57,12 +57,12 @@ export default function Navbar({ isScrolled, isMenuOpen, setIsMenuOpen }: Navbar
             ))}
           </div>
 
-          <button 
-            onClick={() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })}
+          <Link
+            href="/join"
             className="hidden sm:block px-5 py-2.5 bg-primary text-white font-body text-xs md:text-[13px] font-bold uppercase tracking-widest hover:bg-white hover:text-primary transition-all duration-300 cursor-pointer shadow-[0_0_15px_rgba(255,45,45,0.3)] hover:shadow-[0_0_25px_rgba(255,45,45,0.6)]"
           >
             Free Intro
-          </button>
+          </Link>
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -101,15 +101,13 @@ export default function Navbar({ isScrolled, isMenuOpen, setIsMenuOpen }: Navbar
                 {link.name}
               </Link>
             ))}
-            <button 
-              onClick={() => {
-                setIsMenuOpen(false);
-                setTimeout(() => document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' }), 300);
-              }} 
+            <Link
+              href="/join"
+              onClick={() => setIsMenuOpen(false)}
               className="text-left font-heading hover:text-white transition-colors text-primary mt-4 cursor-pointer uppercase tracking-tighter"
             >
               Free Intro
-            </button>
+            </Link>
           </div>
           <div className="mt-auto pt-10 border-t border-white/10">
             <p className="font-body text-muted text-sm uppercase tracking-widest mb-4">Location</p>

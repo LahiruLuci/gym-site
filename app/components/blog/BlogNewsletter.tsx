@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 
 export default function BlogNewsletter() {
+  const [subscribed, setSubscribed] = useState(false);
   return (
     <section className="py-32 bg-zinc-950 relative overflow-hidden border-y border-white/5">
       {/* Background Decorative Element */}
@@ -22,7 +23,7 @@ export default function BlogNewsletter() {
           </div>
 
           <div className="w-full lg:w-2/5">
-            <form className="relative group" onSubmit={(e) => e.preventDefault()}>
+            <form className="relative group" onSubmit={(e) => { e.preventDefault(); setSubscribed(true); }}>
               <input 
                 type="email" 
                 required
@@ -30,9 +31,14 @@ export default function BlogNewsletter() {
                 className="w-full bg-black border border-white/10 px-8 py-6 text-white font-accent text-xs tracking-[0.2em] focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all placeholder:text-white/20"
               />
               <button className="mt-4 md:mt-0 md:absolute md:right-2 md:top-1/2 md:-translate-y-1/2 w-full md:w-auto bg-white text-black font-accent font-bold text-[10px] uppercase tracking-[0.2em] px-8 py-4 hover:bg-primary hover:text-white transition-all shadow-xl">
-                Subscribe
+                {subscribed ? "Subscribed" : "Subscribe"}
               </button>
             </form>
+            {subscribed && (
+              <p className="mt-4 font-body text-sm text-primary" role="status">
+                You are on the list. Training tips will land in your inbox.
+              </p>
+            )}
             <div className="mt-6 flex items-center gap-4">
                <div className="flex -space-x-2">
                   {[1,2,3].map(i => (

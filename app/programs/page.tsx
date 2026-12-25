@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/app/components/home/Navbar";
 import Footer from "@/app/components/home/Footer";
 import CtaBanner from "@/app/components/home/CtaBanner";
@@ -81,13 +82,13 @@ export default function ProgramsPage() {
                 
                 {/* CTA Row */}
                 <div className="flex flex-wrap items-center gap-8">
-                  <button className="cursor-pointer group relative overflow-hidden px-12 py-5 bg-primary text-white font-body font-bold text-sm md:text-base uppercase tracking-[0.25em] shadow-[0_0_40px_rgba(255,45,45,0.4)] hover:shadow-[0_0_60px_rgba(255,45,45,0.7)] transition-all duration-300 border border-primary/50">
+                  <Link href="#programs-list" className="cursor-pointer group relative overflow-hidden px-12 py-5 bg-primary text-white font-body font-bold text-sm md:text-base uppercase tracking-[0.25em] shadow-[0_0_40px_rgba(255,45,45,0.4)] hover:shadow-[0_0_60px_rgba(255,45,45,0.7)] transition-all duration-300 border border-primary/50">
                      <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
                      <span className="relative z-10 flex items-center gap-3">
                        Explore Programs
                        <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                      </span>
-                  </button>
+                  </Link>
                   
                   {/* Social Proof Mini */}
                   <div className="flex items-center gap-4 text-white/50 font-body text-[11px] uppercase tracking-widest bg-white/5 px-4 py-2 border border-white/10">
@@ -112,7 +113,7 @@ export default function ProgramsPage() {
                  </div>
 
                  {/* Central Hero Image */}
-                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[500px] overflow-hidden border border-white/10 shadow-[0_0_60px_-15px_rgba(255,45,45,0.4)] z-10 group cursor-pointer">
+                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[500px] overflow-hidden border border-white/10 shadow-[0_0_60px_-15px_rgba(255,45,45,0.4)] z-10 group">
                    <Image src={IMAGES[0]} alt="Athlete" fill className="object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
                    
                    {/* Scan line overlay */}

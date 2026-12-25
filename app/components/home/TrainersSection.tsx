@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { TRAINERS } from "@/app/lib/data";
 
 export default function TrainersSection() {
   return (
-    <section className="py-32 bg-zinc-950 relative overflow-hidden border-t border-white/5">
+    <section id="trainers" className="scroll-mt-24 py-32 bg-zinc-950 relative overflow-hidden border-t border-white/5">
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal">
           <div>
@@ -81,24 +82,24 @@ export default function TrainersSection() {
                   </div>
                 </div>
 
-                <button className="w-full py-4 bg-white text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100 delay-[700ms] mt-auto flex items-center justify-center gap-3">
-                  View Profile
+                <Link href={`/join?trainer=${trainer.name.toLowerCase().replace(" ", "-")}`} className="w-full py-4 bg-white text-black font-bold text-xs uppercase tracking-[0.2em] hover:bg-primary hover:text-white transition-all duration-300 opacity-0 group-hover:opacity-100 delay-[700ms] mt-auto flex items-center justify-center gap-3">
+                  Book With {trainer.name.split(" ")[0]}
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
-                </button>
+                </Link>
               </div>
             </div>
           ))}
         </div>
 
         <div className="mt-20 text-center">
-          <button className="inline-flex items-center gap-3 text-white font-bold text-sm uppercase tracking-[0.2em] hover:text-primary transition-colors group cursor-pointer">
-            View All Trainers
+          <Link href="/join" className="inline-flex items-center gap-3 text-white font-bold text-sm uppercase tracking-[0.2em] hover:text-primary transition-colors group cursor-pointer">
+            Book A Free Intro
             <div className="w-12 h-px bg-white/30 group-hover:bg-primary group-hover:w-20 transition-all duration-500 relative">
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 border-t border-r border-current rotate-45" />
             </div>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

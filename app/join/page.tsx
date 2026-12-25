@@ -1,11 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { IMAGES } from "@/app/lib/data";
 
-export default function JoinPage() {
+const PLAN_LABELS: Record<string, string> = {
+  starter: "Starter Plan",
+  pro: "Pro Plan",
+  elite: "Elite Plan",
+};
+
+const PROGRAM_LABELS: Record<string, string> = {
+  "fat-loss": "Fat Loss Program",
+  strength: "Strength Training",
+  "personal-training": "Personal Training",
+  group: "Group Training",
+  athlete: "Athlete Performance",
+};
+
+const TRAINER_LABELS: Record<string, string> = {
+  "john-silva": "John Silva",
+  "sarah-jen": "Sarah Jen",
+  "mike-ty": "Mike Ty",
+};
+
+const PROGRAM_GOALS: Record<string, string> = {
+  "fat-loss": "fat-loss",
+  strength: "muscle",
+  "personal-training": "general",
+  group: "general",
+  athlete: "athlete",
+};
+
+function JoinPageInner() {
+  const searchParams = useSearchParams();
+  const plan = searchParams.get("plan") ?? "";
+  const billing = searchParams.get("billing") ?? "";
+  const program = searchParams.get("program") ?? "";
+  const trainer = searchParams.get("trainer") ?? "";
+  const selectedPlan = PLAN_LABELS[plan];
+  const selectedProgram = PROGRAM_LABELS[program];
+  const selectedTrainer = TRAINER_LABELS[trainer];
+  const selection = [
+    selectedPlan ? `${selectedPlan}${billing === "yearly" ? " (yearly billing)" : billing === "monthly" ? " (monthly billing)" : ""}` : null,
+    selectedProgram ?? null,
+    selectedTrainer ? `Coach ${selectedTrainer}` : null,
+  ].filter(Boolean).join(" · ");
   const [formState, setFormState] = useState<"idle" | "submitting" | "success">("idle");
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -93,6 +134,11 @@ export default function JoinPage() {
                 <p className="font-body text-muted text-sm uppercase tracking-widest">
                   Complete the form below to secure your free intro session.
                 </p>
+                {selection && (
+                  <p className="mt-4 inline-block border border-primary/40 bg-primary/10 px-4 py-2 font-body text-xs font-bold uppercase tracking-widest text-white">
+                    Selected: <span className="text-primary">{selection}</span>
+                  </p>
+                )}
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -141,7 +187,7 @@ export default function JoinPage() {
                   <select 
                     id="goal"
                     required
-                    defaultValue=""
+                    defaultValue={PROGRAM_GOALS[program] ?? ""}
                     className="w-full bg-[#111] border border-white/10 px-6 py-4 text-white/80 font-body text-sm uppercase tracking-wider outline-none focus:border-primary/50 transition-all appearance-none cursor-pointer"
                   >
                     <option value="" disabled>Select Primary Target</option>
@@ -187,5 +233,13 @@ export default function JoinPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function JoinPage() {
+  return (
+    <Suspense fallback={null}>
+      <JoinPageInner />
+    </Suspense>
   );
 }

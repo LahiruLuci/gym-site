@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import Image from "next/image";
-import { IMAGES } from "@/app/lib/data";
+import Link from "next/link";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -299,12 +299,12 @@ export default function TestimonialsSection() {
             </h3>
           </div>
 
-          <button className="relative z-10 shrink-0 group inline-flex items-center gap-4 px-10 py-5 bg-primary text-white font-body font-bold text-sm uppercase tracking-[0.2em] hover:bg-white hover:text-primary transition-all duration-300 shadow-[0_0_40px_rgba(255,45,45,0.3)] hover:shadow-[0_0_60px_rgba(255,45,45,0.5)] cursor-pointer">
+          <Link href="/join" className="relative z-10 shrink-0 group inline-flex items-center gap-4 px-10 py-5 bg-primary text-white font-body font-bold text-sm uppercase tracking-[0.2em] hover:bg-white hover:text-primary transition-all duration-300 shadow-[0_0_40px_rgba(255,45,45,0.3)] hover:shadow-[0_0_60px_rgba(255,45,45,0.5)] cursor-pointer">
             Book Free Intro
             <svg className="w-5 h-5 translate-x-0 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
-          </button>
+          </Link>
         </div>
 
       </div>

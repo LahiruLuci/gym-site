@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { PROGRAMS } from "@/app/lib/data";
 
 export default function ProgramsSection() {
   return (
-    <section className="py-32 bg-zinc-950 border-t border-white/5 relative">
+    <section id="programs" className="scroll-mt-24 py-32 bg-zinc-950 border-t border-white/5 relative">
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8 reveal">
           <div className="max-w-2xl">
@@ -14,12 +15,12 @@ export default function ProgramsSection() {
           </div>
           <div className="flex flex-col items-start md:items-end">
             <p className="font-body text-muted text-lg max-w-sm mb-6 md:text-right">Built for every goal. Designed for real results.</p>
-            <button className="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-[0.2em] hover:text-primary transition-colors group cursor-pointer">
+            <Link href="/programs" className="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-[0.2em] hover:text-primary transition-colors group cursor-pointer">
               Explore All Programs
               <svg className="w-5 h-5 translate-x-0 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -62,14 +63,14 @@ export default function ProgramsSection() {
                   ))}
                 </ul>
 
-                <button className="w-full py-4 border border-white/10 text-white font-bold text-xs uppercase tracking-[0.2em] group-hover:bg-primary group-hover:border-primary transition-all duration-300 relative overflow-hidden">
+                <Link href={`/programs#${["fat-loss","strength","personal-training","group","group","athlete"][index]}`} className="block w-full py-4 border border-white/10 text-white font-bold text-xs uppercase tracking-[0.2em] group-hover:bg-primary group-hover:border-primary transition-all duration-300 relative overflow-hidden">
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     View Program
                     <svg className="w-4 h-4 translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </span>
-                </button>
+                </Link>
               </div>
 
               {/* Red Glow top edge on hover */}
