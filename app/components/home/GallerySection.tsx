@@ -3,6 +3,7 @@
 import { useState, useRef, MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { DIRECTIONS_URL } from "@/app/lib/site";
 
 // ─── Gallery Data ─────────────────────────────────────────────────────────────
 // All tiles are real photos from public/assets. There is no video asset in
@@ -265,7 +266,7 @@ export default function GallerySection() {
             <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-primary/40" />
 
             <div className="relative z-10 text-center sm:text-left">
-              <p className="font-accent text-primary uppercase tracking-[0.35em] text-xs mb-1">Colombo 03, Sri Lanka</p>
+              <p className="font-accent text-primary uppercase tracking-[0.35em] text-xs mb-1">Colombo, Sri Lanka</p>
               <h3 className="font-heading text-3xl md:text-4xl text-white uppercase tracking-tighter">
                 Come See It For Yourself
               </h3>
@@ -278,9 +279,15 @@ export default function GallerySection() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=123+Fitness+Ave%2C+Colombo+03" target="_blank" rel="noopener noreferrer" className="px-8 py-4 border border-white/15 text-white font-body font-bold text-xs uppercase tracking-[0.25em] hover:border-white hover:bg-white/5 transition-all duration-300 cursor-pointer">
-                Get Directions
-              </a>
+              {DIRECTIONS_URL ? (
+                <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="px-8 py-4 border border-white/15 text-white font-body font-bold text-xs uppercase tracking-[0.25em] hover:border-white hover:bg-white/5 transition-all duration-300 cursor-pointer">
+                  Get Directions
+                </a>
+              ) : (
+                <Link href="/programs" className="px-8 py-4 border border-white/15 text-white font-body font-bold text-xs uppercase tracking-[0.25em] hover:border-white hover:bg-white/5 transition-all duration-300 cursor-pointer">
+                  Explore Programs
+                </Link>
+              )}
             </div>
           </div>
 

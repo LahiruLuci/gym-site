@@ -364,7 +364,7 @@ export default function HeroSection() {
             <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-3 pr-4 text-neutral-950 shadow-lg backdrop-blur">
               <LineIcon name="check" className="h-4 w-4 text-primary" />
               <span className="text-sm font-extrabold">Free intro</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Colombo 03</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500">Colombo</span>
             </div>
 
             {/* Counter */}

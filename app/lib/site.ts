@@ -5,11 +5,16 @@ export const SITE = {
   name: "Fitness Gym",
   city: "Colombo",
   country: "Sri Lanka",
-  address: "123 Fitness Ave, Colombo 03, Sri Lanka",
-  phoneDisplay: "+94 77 123 4567",
-  phoneHref: "tel:+94771234567",
-  whatsappNumber: "94771234567",
-  email: "hello@fitnessgym.lk",
+  // Fill in buyer's real details here — UI hides empty contact info automatically.
+  // Leave a field as "" and every button/row that would use it disappears
+  // (footer contact rows, map + directions, floating WhatsApp button).
+  // phoneHref / emailHref are the tappable link versions of phone / email.
+  address: "",
+  phoneDisplay: "",
+  phoneHref: "",
+  whatsappNumber: "",
+  email: "",
+  emailHref: "",
   url: "https://gym-site-three-omega.vercel.app",
   hours: [
     { days: "Mon – Sat", time: "5 AM – 10 PM" },
@@ -25,6 +30,18 @@ export const SITE = {
   },
 } as const;
 
-export const WHATSAPP_URL = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-  "Hi Fitness Gym, I'd like to book a free intro session",
-)}`;
+// Derived contact links — empty strings while the details above are empty,
+// so components can simply check truthiness before rendering.
+export const WHATSAPP_URL = SITE.whatsappNumber
+  ? `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+      "Hi Fitness Gym, I'd like to book a free intro session",
+    )}`
+  : "";
+
+export const DIRECTIONS_URL = SITE.address
+  ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(SITE.address)}`
+  : "";
+
+export const MAP_EMBED_URL = SITE.address
+  ? `https://www.google.com/maps?q=${encodeURIComponent(SITE.address)}&output=embed`
+  : "";

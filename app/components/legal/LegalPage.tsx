@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Footer from "@/app/components/home/Footer";
+import { SITE } from "@/app/lib/site";
 
 export interface LegalSection {
   heading: string;
@@ -55,15 +56,38 @@ export default function LegalPage({
         ))}
 
         <p className="font-body text-sm text-white/40 leading-relaxed border-t border-white/10 pt-8 mt-14">
-          Questions about this page? Contact Fitness Gym, 123 Fitness Ave, Colombo 03, Sri Lanka, at{" "}
-          <a href="mailto:hello@fitnessgym.lk" className="text-primary font-bold hover:underline">
-            hello@fitnessgym.lk
-          </a>{" "}
-          or{" "}
-          <a href="tel:+94771234567" className="text-primary font-bold hover:underline">
-            +94 77 123 4567
-          </a>
-          .
+          Questions about this page?{" "}
+          {SITE.email || SITE.phoneDisplay || SITE.address ? (
+            <>
+              Contact Fitness Gym
+              {SITE.address ? <>, {SITE.address}</> : null}
+              {SITE.email && SITE.emailHref ? (
+                <>
+                  {" "}at{" "}
+                  <a href={SITE.emailHref} className="text-primary font-bold hover:underline">
+                    {SITE.email}
+                  </a>
+                </>
+              ) : null}
+              {SITE.phoneDisplay && SITE.phoneHref ? (
+                <>
+                  {" "}or{" "}
+                  <a href={SITE.phoneHref} className="text-primary font-bold hover:underline">
+                    {SITE.phoneDisplay}
+                  </a>
+                </>
+              ) : null}
+              .
+            </>
+          ) : (
+            <>
+              Please contact the gym through the{" "}
+              <Link href="/join" className="text-primary font-bold hover:underline">
+                free intro form
+              </Link>{" "}
+              and our team will get back to you.
+            </>
+          )}
         </p>
       </main>
 

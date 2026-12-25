@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         {
           heading: "Your Rights",
           paragraphs: [
-            "You may ask us to access, correct, or delete the personal information we hold about you, and you may withdraw consent to marketing emails at any time. Contact us using the details below and we will respond within a reasonable timeframe.",
+            "You may ask us to access, correct, or delete the personal information we hold about you, and you may withdraw consent to marketing emails at any time. Contact the gym and we will respond within a reasonable timeframe.",
           ],
         },
         {

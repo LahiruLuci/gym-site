@@ -27,6 +27,9 @@ export default function WhatsAppButton() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // No WhatsApp number filled in yet (app/lib/site.ts) — render nothing.
+  if (!WHATSAPP_URL) return null;
+
   return (
     <a
       href={WHATSAPP_URL}

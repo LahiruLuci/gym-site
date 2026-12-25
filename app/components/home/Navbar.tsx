@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { SITE } from "@/app/lib/site";
 
 interface NavbarProps {
   isScrolled: boolean;
@@ -35,7 +36,7 @@ export default function Navbar({ isScrolled, isMenuOpen, setIsMenuOpen }: Navbar
           <span className="hidden font-heading text-2xl uppercase leading-none tracking-widest text-white sm:block">
             Fitness <span className="text-primary">Gym</span>
             <span className="mt-1 block font-accent text-[9px] font-bold uppercase tracking-[0.35em] text-white/60">
-              Colombo 03
+              Colombo
             </span>
           </span>
         </Link>
@@ -108,8 +109,21 @@ export default function Navbar({ isScrolled, isMenuOpen, setIsMenuOpen }: Navbar
             </Link>
           </div>
           <div className="mt-auto pt-10 border-t border-white/10">
-            <p className="font-body text-muted text-sm uppercase tracking-widest mb-4">Location</p>
-            <p className="font-body text-white text-lg">123 Fitness Ave, Colombo 03, Sri Lanka</p>
+            {SITE.address ? (
+              <>
+                <p className="font-body text-muted text-sm uppercase tracking-widest mb-4">Location</p>
+                <p className="font-body text-white text-lg">{SITE.address}</p>
+              </>
+            ) : (
+              <>
+                <p className="font-body text-muted text-sm uppercase tracking-widest mb-4">Opening Hours</p>
+                {SITE.hours.map((h) => (
+                  <p key={h.days} className="font-body text-white text-lg">
+                    {h.days} · {h.time}
+                  </p>
+                ))}
+              </>
+            )}
           </div>
         </div>
       </div>

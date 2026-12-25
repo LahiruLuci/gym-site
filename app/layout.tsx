@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | Fitness Gym Colombo",
   },
   description:
-    "Fitness Gym in Colombo 03, Sri Lanka — strength, fat loss and personal coaching since 2018. 1,200+ members coached, 500+ transformations, 3 certified coaches. Book a free intro session.",
+    "Fitness Gym in Colombo, Sri Lanka — strength, fat loss and personal coaching since 2018. 1,200+ members coached, 500+ transformations, 3 certified coaches. Book a free intro session.",
   keywords: ["gym Colombo", "fitness Sri Lanka", "personal trainer Colombo", "fat loss Colombo", "strength training Sri Lanka"],
   openGraph: {
     type: "website",
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     siteName: "Fitness Gym Colombo",
     title: "Fitness Gym Colombo | Strength, Fat Loss & Coaching in Sri Lanka",
     description:
-      "Colombo 03 gym for strength and fat loss since 2018. Book a free intro session or message us on WhatsApp.",
+      "Colombo gym for strength and fat loss since 2018. Book a free intro session.",
     url: "https://gym-site-three-omega.vercel.app",
   },
   twitter: {
     card: "summary_large_image",
     title: "Fitness Gym Colombo",
-    description: "Strength, fat loss and personal coaching in Colombo 03, Sri Lanka. Book a free intro session.",
+    description: "Strength, fat loss and personal coaching in Colombo, Sri Lanka. Book a free intro session.",
   },
   robots: { index: true, follow: true },
 };
