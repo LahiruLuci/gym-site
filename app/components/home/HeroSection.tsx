@@ -10,7 +10,11 @@ import { useEffect, useRef, useState } from "react";
  *   program overlay, progress segments and the 01/03 counter.
  * - Tapping a chip/segment or swiping the photo pauses auto-play briefly.
  * - No emojis: clean inline line icons only.
- * - Mobile-first, with a sticky claim bar that hides past the hero.
+ * - Desktop (lg+): cream split layout with the photo card on the right.
+ * - Mobile/tablet (<lg): full-bleed rotating background photo with a dark
+ *   scrim, copy anchored to the bottom, one in-hero CTA pair, and the
+ *   sticky claim bar appearing only after the hero is scrolled past
+ *   (so it never overlaps the hero buttons).
  */
 
 const AUTOPLAY_MS = 4400;
@@ -24,6 +28,8 @@ type Goal = {
   sub: string;
   program: string;
   image: string;
+  /** object-position for the mobile full-bleed crop, keeping the subject in frame */
+  mobileFocus: string;
   alt: string;
   icon: "flame" | "dumbbell" | "activity";
 };
@@ -37,6 +43,7 @@ const GOALS: Goal[] = [
     sub: "Burn fat with high-intensity plans, nutrition guidance and expert coaches who check your progress — starting with a free intro session.",
     program: "Fat Loss Program",
     image: "/assets/train-hard.webp",
+    mobileFocus: "72% 30%",
     alt: "Member training hard during a fat loss workout at Fitness Gym",
     icon: "flame",
   },
@@ -48,6 +55,7 @@ const GOALS: Goal[] = [
     sub: "Structured workouts and progressive overload with expert guidance, so every session moves your size and strength forward.",
     program: "Strength Training",
     image: "/assets/muscles-builder.webp",
+    mobileFocus: "38% 35%",
     alt: "Athlete building muscle with strength training at Fitness Gym",
     icon: "dumbbell",
   },
@@ -59,6 +67,7 @@ const GOALS: Goal[] = [
     sub: "High-motivation group training and daily workouts for every level — train hard, have fun, make friends.",
     program: "Group Training",
     image: "/assets/group-energy.webp",
+    mobileFocus: "50% 35%",
     alt: "Members training together in a group class at Fitness Gym",
     icon: "activity",
   },
@@ -116,7 +125,8 @@ export default function HeroSection() {
     return () => clearTimeout(timer);
   }, [paused, pauseTick]);
 
-  // Sticky mobile claim bar: only while the hero is on screen.
+  // Sticky mobile claim bar: only after the hero is scrolled past, so it
+  // never stacks on top of the hero's own CTA buttons.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -150,44 +160,80 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       aria-label="Fitness Gym — choose your goal"
-      className="relative overflow-hidden bg-[#f5f1ea] text-neutral-950"
+      className="relative flex min-h-svh flex-col overflow-hidden bg-neutral-950 text-white lg:block lg:min-h-0 lg:bg-[#f5f1ea] lg:text-neutral-950"
     >
+      {/* Mobile/tablet: full-bleed rotating background photo (desktop uses
+          the split photo card instead). Same crossfade/zoom as the card. */}
+      <div className="absolute inset-0 lg:hidden" aria-hidden="true">
+        {GOALS.map((g, i) => (
+          <div
+            key={g.id}
+            className="absolute inset-0"
+            style={{
+              opacity: i === active ? 1 : 0,
+              transform: reducedMotion ? "none" : i === active ? "scale(1.08)" : "scale(1)",
+              transition: reducedMotion
+                ? "opacity 300ms ease"
+                : "opacity 900ms ease, transform 4400ms linear",
+            }}
+          >
+            <Image
+              src={g.image}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover"
+              style={{ objectPosition: g.mobileFocus }}
+              priority={i === 0}
+            />
+          </div>
+        ))}
+        {/* Scrim: photo stays clearly visible up top, copy stays readable
+            at the bottom where it is anchored */}
+        <div className="absolute inset-0 bg-linear-to-b from-black/70 via-black/25 to-black/85" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/45 via-transparent to-transparent" />
+      </div>
+
       {/* Dark scrim behind the fixed navbar so its white links stay readable */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-linear-to-b from-black/75 via-black/35 to-transparent" aria-hidden="true" />
-      {/* Soft premium backdrop accents */}
-      <div className="pointer-events-none absolute -right-32 top-24 h-96 w-96 rounded-full bg-primary/15 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl" aria-hidden="true" />
+      {/* Soft premium backdrop accents (desktop cream layout only) */}
+      <div className="pointer-events-none absolute -right-32 top-24 hidden h-96 w-96 rounded-full bg-primary/15 blur-3xl lg:block" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 hidden h-80 w-80 rounded-full bg-amber-200/40 blur-3xl lg:block" aria-hidden="true" />
 
-      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-8 px-5 pb-16 pt-32 sm:px-8 md:pt-36 lg:grid-cols-2 lg:gap-14 lg:px-12 lg:pb-24 lg:pt-40">
+      <div
+        className="relative z-20 mx-auto grid w-full max-w-7xl flex-1 content-end items-center gap-8 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 sm:px-8 md:pt-32 lg:flex-none lg:content-normal lg:grid-cols-2 lg:gap-14 lg:px-12 lg:pb-24 lg:pt-40"
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
         {/* ── Left: copy + goal chips ─────────────────────────────── */}
         <div className="min-w-0">
-          <p className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-primary sm:text-xs">
+          <p className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ff6b6b] sm:text-xs lg:mb-4 lg:tracking-[0.24em] lg:text-primary">
             <span className="inline-block h-px w-8 bg-primary" aria-hidden="true" />
             Colombo&apos;s home for strength & fat loss
           </p>
 
           <div key={goal.id} className="hero-fade-up">
-            <h1 className="font-heading text-[44px] uppercase leading-[0.95] tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl xl:text-[84px]">
+            <h1 className="font-heading text-[42px] uppercase leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.55)] sm:text-6xl lg:text-7xl lg:text-neutral-950 lg:drop-shadow-none xl:text-[84px]">
               {goal.headlineTop}
               <span className="block text-primary">{goal.headlineAccent}</span>
             </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-neutral-700 sm:text-base lg:text-lg">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base lg:mt-5 lg:text-lg lg:text-neutral-700">
               {goal.sub}
             </p>
           </div>
 
           {/* Goal chips — one row, touch-friendly */}
-          <div className="mt-7 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3" role="group" aria-label="Choose your fitness goal">
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3 lg:mt-7 lg:flex lg:flex-wrap" role="group" aria-label="Choose your fitness goal">
             {GOALS.map((g, i) => (
               <button
                 key={g.id}
                 type="button"
                 onClick={() => select(i)}
                 aria-pressed={i === active}
-                className={`flex min-h-11 flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2.5 text-[11px] font-bold uppercase tracking-wide transition-all duration-300 sm:flex-row sm:gap-2 sm:rounded-full sm:px-5 sm:text-xs ${
+                className={`flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border px-1 py-2 text-center text-[10px] font-bold uppercase leading-[1.15] tracking-wide transition-all duration-300 sm:text-xs lg:min-h-11 lg:leading-normal lg:flex-row lg:gap-2 lg:rounded-full lg:px-5 lg:py-2.5 ${
                   i === active
-                    ? "border-neutral-950 bg-neutral-950 text-white shadow-lg shadow-neutral-950/20"
-                    : "border-neutral-300 bg-white/70 text-neutral-700 hover:border-neutral-950 hover:text-neutral-950"
+                    ? "border-primary bg-primary text-white shadow-lg shadow-primary/40 lg:border-neutral-950 lg:bg-neutral-950 lg:shadow-neutral-950/20"
+                    : "border-white/35 bg-black/40 text-white backdrop-blur-md hover:border-white lg:border-neutral-300 lg:bg-white/70 lg:text-neutral-700 lg:backdrop-blur-none lg:hover:border-neutral-950 lg:hover:text-neutral-950"
                 }`}
               >
                 <LineIcon name={g.icon} className="h-4 w-4 shrink-0" />
@@ -196,7 +242,7 @@ export default function HeroSection() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center lg:mt-8 lg:gap-3">
             <Link
               href="/join"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-white shadow-[0_12px_32px_rgba(255,45,45,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-950"
@@ -206,13 +252,54 @@ export default function HeroSection() {
             </Link>
             <Link
               href="/programs"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-neutral-300 bg-white/60 px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-neutral-800 transition-all duration-300 hover:border-neutral-950"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 bg-white/10 px-8 py-3.5 text-sm font-bold uppercase tracking-widest text-white backdrop-blur-md transition-all duration-300 hover:border-white lg:border-neutral-300 lg:bg-white/60 lg:text-neutral-800 lg:backdrop-blur-none lg:hover:border-neutral-950"
             >
               See Programs
             </Link>
           </div>
 
-          <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wide text-neutral-600">
+          {/* Mobile/tablet: program label + slide progress (the desktop
+              photo card carries these on lg+) */}
+          <div className="mt-5 lg:hidden">
+            <div className="flex items-center justify-between gap-3" key={`mobile-overlay-${goal.id}`}>
+              <p className="hero-fade-up min-w-0 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+                Your program
+                <span className="ml-2 text-xs tracking-widest text-white">{goal.program}</span>
+              </p>
+              <p className="shrink-0 font-accent text-[11px] font-bold tracking-[0.2em] text-white/80" aria-hidden="true">
+                {String(active + 1).padStart(2, "0")} / {String(GOALS.length).padStart(2, "0")}
+              </p>
+            </div>
+            <div className="mt-1 flex gap-2" role="group" aria-label="Hero slides">
+              {GOALS.map((g, i) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => select(i)}
+                  aria-label={`Show ${g.label}`}
+                  aria-current={i === active}
+                  className="flex h-6 flex-1 items-center"
+                >
+                  <span className="relative h-1 w-full overflow-hidden rounded-full bg-white/30">
+                    {i === active && (
+                      <span
+                        key={`${active}-${pauseTick}`}
+                        className="absolute inset-y-0 left-0 rounded-full bg-primary"
+                        style={
+                          reducedMotion
+                            ? { width: "100%" }
+                            : { animation: `hero-progress ${AUTOPLAY_MS}ms linear forwards` }
+                        }
+                      />
+                    )}
+                    {i < active && <span className="absolute inset-0 rounded-full bg-white/80" />}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <ul className="mt-7 hidden flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wide text-neutral-600 lg:flex">
             {["Free intro session", "Expert coaches", "All levels welcome"].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
                 <LineIcon name="check" className="h-3.5 w-3.5 text-primary" />
@@ -222,9 +309,10 @@ export default function HeroSection() {
           </ul>
         </div>
 
-        {/* ── Right: auto-changing photo card ─────────────────────── */}
+        {/* ── Right: auto-changing photo card (desktop split only; below
+            lg the full-bleed background photo above replaces it) ──── */}
         <div
-          className="relative min-w-0 touch-pan-y"
+          className="relative hidden min-w-0 touch-pan-y lg:block"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
         >
@@ -317,14 +405,17 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ── Sticky mobile claim bar (hero only) ───────────────────── */}
+      {/* ── Sticky mobile claim bar: appears only once the hero (with its
+          own CTA) is scrolled past, so buttons never overlap ──────── */}
       <div
         className={`fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] transition-all duration-500 lg:hidden ${
-          heroVisible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-24 opacity-0"
+          heroVisible ? "pointer-events-none translate-y-24 opacity-0" : "translate-y-0 opacity-100"
         }`}
+        aria-hidden={heroVisible}
       >
         <Link
           href="/join"
+          tabIndex={heroVisible ? -1 : undefined}
           className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold uppercase tracking-widest text-white shadow-[0_16px_40px_rgba(255,45,45,0.45)] ring-1 ring-white/20"
         >
           Claim Free Session
